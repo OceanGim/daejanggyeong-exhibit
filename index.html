@@ -247,7 +247,7 @@ html.dj-static .car .blk{display:none}
       <p class="count"><span class="nw"><b data-mcount>180</b> 명</span></p>
     </div>
     <p class="sub">의원마다 두 발언을 짝으로 보여 줍니다. 본인 발언이 없으면 <span class="nw">당 공식 입장</span> 카드로 <span class="nw">대신합니다.</span></p>
-    <p class="legend"><span class="pl"><b>그때</b> <span class="pd">— 2024.12~2025.04 윤석열 탄핵 국면</span></span><span class="pl"><b>지금</b> <span class="pd">— 2026.12 대법원장 탄핵소추</span></span><span>점선 테두리 = 개인 발언 아님</span><span>본인 발언 기록 없음 = 찾은 공개 발언 없음</span></p>
+    <p class="legend"><span class="pl"><b>그때</b> <span class="pd">— 2024.12~2025.04 윤석열 탄핵 국면</span></span><span class="pl"><b>지금</b> <span class="pd">— 2026.11~12 대법원장 탄핵소추</span></span><span>점선 테두리 = 개인 발언 아님</span><span>본인 발언 기록 없음 = 찾은 공개 발언 없음</span></p>
     <div class="bar"><div class="dj-chips" data-mchips role="group" aria-label="소속 정당별 보기"></div><input class="dj-search" data-msearch type="search" placeholder="이름·지역구 검색" aria-label="공동발의자 이름·지역구 검색"></div>
     <div class="dj-grid" data-mgrid></div>
     <div class="more" data-more hidden><button type="button" data-more-btn>더 보기</button><span data-more-n aria-live="polite"></span></div>
@@ -294,7 +294,7 @@ const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener no
 /* 발언 짝: 칸마다 상태가 따로다(그때·지금 각각).
    own = 본인 발언(1차 출처 확인) · party = 당 공식 입장(의원 본인 발언 아님, 따옴표 없음) · none = 본인 발언 기록 없음 · pending = 자료 확인 중 */
 /* #W19: 칸 이름 = 시기 + 사건만(대통령 경판의 "그때 ↔ 지금"과 같은 틀). 줄은 "—" 앞에서만 바뀐다 */
-const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">— ${b}</span>`);
+const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.11~12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">— ${b}</span>`);
 function side(x, l) {
   x = x || { st: "pending" };
   if (x.st === "own" && x.t && x.u) return `<div class="pi" data-st="own"><p class="pl">${l}</p><p class="pq">${nw2("“" + x.t + "”")}</p><p class="ps">${x.press ? `<span class="dj-badge press">기사 확인</span> ` : ""}<span class="nw">${esc(ymd(x.d))}</span> · ${esc(x.src || "")} · ${link(x.u, x.press ? "기사 원문 ↗" : "원문 ↗")}</p></div>`;

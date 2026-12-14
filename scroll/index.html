@@ -2423,7 +2423,21 @@ function boards() {
       document.fonts && document.fonts.ready.then(again);
       addEventListener("load", again, { once: true });
       setTimeout(again, 400);
-    } else if (t && t.closest("#special")) t.scrollIntoView({ behavior: "instant", block: "start" });
+    } else if (t && !/reload|back_forward/.test((performance.getEntriesByType("navigation")[0] || {}).type || "")) {
+      let moved = false;
+      const stop = () => {
+        moved = true;
+      };
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
+      const fixT = () => {
+        if (!moved && Math.abs(t.getBoundingClientRect().top) > 2) t.scrollIntoView({ behavior: "instant", block: "start" });
+      };
+      fixT();
+      document.fonts && document.fonts.ready.then(fixT);
+      addEventListener("load", fixT, { once: true });
+      setTimeout(fixT, 400);
+      setTimeout(fixT, 1200);
+    }
   }
 }
 document.addEventListener("click", (e) => {

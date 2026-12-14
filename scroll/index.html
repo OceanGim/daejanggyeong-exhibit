@@ -1254,7 +1254,7 @@ html.rv .board.in {
 
 <main id="top">
   <section class="hero"><div class="wrap">
-    <p class="label"><span class="nw">공개 발언 기록 전시 ·</span> <span class="nw"><span data-range>2024.07 ~ 2026.12</span></span></p>
+    <p class="label"><span class="nw">공개 발언 기록 전시 ·</span> <span class="nw"><span data-range>2024.01 ~ 2026.12</span></span></p>
     <h1>민주대장경</h1>
     <span class="gbar" aria-hidden="true"></span>
     <p class="desc">‘고유 권한’을 둘러싼 공인의 발언을 원문 그대로, 날짜순으로 새겨 <span class="nw">보관합니다.</span></p>
@@ -1467,7 +1467,6 @@ setHd();
 addEventListener("resize", setHd);
 if (document.fonts) document.fonts.ready.then(setHd);
 DJ.init({ modalClass: "v4", grid: document.createElement("div"), card: () => "" }).then((data) => {
-  document.querySelectorAll("[data-range]").forEach((el) => el.textContent = "2024.07 ~ 2026.12");
   members(data);
   boards();
 });

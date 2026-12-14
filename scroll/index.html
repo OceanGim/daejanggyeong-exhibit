@@ -2343,9 +2343,20 @@ function boards() {
   const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);
   };
-  let inT = /^#b-(then|after|now)$/.test(location.hash) ? performance.now() + 1500 : -1e9;
+  let inT = -1e9, landK = -1, landEnd = 0;
   const mark = () => {
     inT = performance.now();
+    landEnd = 0;
+  };
+  const holdLand = () => {
+    if (landK < 0 || performance.now() > landEnd || !H.classList.contains("hx")) return false;
+    const L = Math.min(maxL, Math.max(0, ctr[landK])), y = yFor(L);
+    if (Math.abs(y - scrollY) > 2) scrollTo({ top: y, behavior: "instant" });
+    if (Math.abs(box.scrollLeft - L) > 1) {
+      ours = L;
+      box.scrollLeft = L;
+    }
+    return true;
   };
   ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach((t) => box.addEventListener(t, mark, { passive: true }));
   box.addEventListener("scroll", () => {
@@ -2354,6 +2365,10 @@ function boards() {
       return;
     }
     ours = -9;
+    if (holdLand()) {
+      req();
+      return;
+    }
     const hr = hg.getBoundingClientRect();
     if (performance.now() - inT > 1500 || hr.bottom < 0 || hr.top > innerHeight) {
       req();
@@ -2390,7 +2405,17 @@ function boards() {
     goTo(k, true);
     history.replaceState(null, "", "#b-" + a.dataset.b);
   });
-  addEventListener("scroll", req, { passive: true });
+  addEventListener("scroll", () => {
+    holdLand();
+    req();
+  }, { passive: true });
+  window.ResizeObserver && new ResizeObserver(() => {
+    holdLand();
+    req();
+  }).observe(document.body);
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => {
+    landEnd = 0;
+  }, { passive: true }));
   let rw = innerWidth;
   addEventListener("resize", () => {
     if (innerWidth !== rw) {
@@ -2415,7 +2440,13 @@ function boards() {
   if (location.hash) {
     const id = location.hash.slice(1), k = firstOf(id), t = document.getElementById(id);
     if (k >= 0) {
+      landK = k;
+      landEnd = performance.now() + 4e3;
       goTo(k, false);
+      const iv = setInterval(() => {
+        if (!holdLand()) clearInterval(iv);
+        req();
+      }, 150);
       const again = () => {
         fit();
         goTo(k, false);

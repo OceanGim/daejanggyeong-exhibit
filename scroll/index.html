@@ -1025,6 +1025,12 @@ p,
   font-weight: 700;
   letter-spacing: 0;
 }
+.board.keep .bp .ph img {
+  top: var(--r);
+  left: var(--r);
+  width: calc(100% - 2 * var(--r));
+  height: calc(100% - var(--r));
+}
 .bp .fn .cr {
   opacity: .85;
   font-size: 13px;
@@ -2026,7 +2032,7 @@ Object.entries(R6.members).forEach(([o, m]) => {
   if (m.photo && !DJ_PHOTOS["m" + pad3(o)]) DJ_PHOTOS["m" + pad3(o)] = { file: m.photo.src, cap: m.photo.cap, kind: m.photo.kind };
 });
 R6.president.forEach((s) => {
-  if (s.photo && !DJ_PHOTOS[s.id]) DJ_PHOTOS[s.id] = { file: s.photo.src, cap: s.photo.cap, kind: s.photo.kind };
+  if (s.photo && !DJ_PHOTOS[s.id]) DJ_PHOTOS[s.id] = { file: s.photo.src, cap: s.photo.cap, kind: s.photo.kind, keep: s.photo.keep };
 });
 const nw2 = (s) => {
   const w = String(s).split(" ");
@@ -2229,7 +2235,7 @@ function board(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
   const no = `${pn(i)} / ${String(N).padStart(2, "0")}`, p = photoOf(s.id);
-  return `<article class="board" id="p-${pn(i)}" data-id="${esc(s.id)}" aria-label="${no}">
+  return `<article class="board${p && p.keep ? " keep" : ""}" id="p-${pn(i)}" data-id="${esc(s.id)}" aria-label="${no}">
     <div class="bp">${photoSlot(s.id, `${s.who} 사진 · ${pn(i)}`).replace('loading="lazy"', 'loading="eager"')}<p class="fn"><b aria-hidden="true">${no}</b>${p && p.cap ? `<span class="cr">${esc(p.cap)}</span>` : ""}</p></div>
     <div class="qa"><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span> · <span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></article>`;
 }

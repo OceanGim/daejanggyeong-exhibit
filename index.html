@@ -1388,6 +1388,10 @@ function carousel() {
   settle();
 }
 DJ.init({ modalClass: "v1", grid: document.createElement("div"), card: () => "" }).then((data) => {
+  {
+    const ym = (d) => d.slice(0, 7).replace("-", "."), ends = (data.range ? data.range.split(" ~ ") : []).concat(R6.president.map((s) => ym(s.d))).sort();
+    if (ends.length) document.querySelectorAll("[data-range]").forEach((el) => el.textContent = ends[0] + " ~ " + ends[ends.length - 1]);
+  }
   members(data);
   carousel();
 });

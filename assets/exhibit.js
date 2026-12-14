@@ -91,7 +91,8 @@ window.DJ = (function() {
   const quoteHTML = (st, cls) => isPrimary(st) ? `<div class="${cls}">“${esc(st.quote)}”</div>` : `<div class="${cls} dj-pend">${PENDING}</div>`;
   const srcLink = (st) => st.primary_source ? `<a href="${esc(st.primary_source)}" target="_blank" rel="noopener">${esc(st.source_label || SRC_NAME[host(st.primary_source)] || "원문")} 보기</a>` : "1차 출처 없음";
   const when = (st) => esc(ymd(st.date) + (st.time ? " " + st.time : ""));
-  const who = (st) => esc(st.speaker) + (st.role_at_time ? " · " + esc(st.role_at_time) : "") + (st.party_at_time ? " · " + esc(st.party_at_time) : "");
+  const SEP = '<span class="dj-sep"> · </span>';
+  const who = (st) => esc(st.speaker) + (st.role_at_time ? SEP + esc(st.role_at_time) : "") + (st.party_at_time ? SEP + esc(st.party_at_time) : "");
   const RELATED_LABEL = { event: "관련 사건 기록", non_impeachment: "탄핵 외 발언" };
   const NOTE_OPEN = { N25: 1 };
   let foldSeq = 0;
@@ -111,7 +112,7 @@ window.DJ = (function() {
       ${NOTE_OPEN[st.id] ? "" : note}
       ${st.context ? `<p class="dj-slot-ctx"><span>맥락</span> ${esc(st.context)}</p>` : ""}
       ${prim && !same ? `<p class="dj-fold-lbl">발언 전문</p><div class="dj-slot-quote">“${esc(st.quote)}”</div>` : ""}${full}
-      <dl class="dj-slot-meta"><dt>발언자</dt><dd>${who(st)}</dd><dt>일시·장소</dt><dd>${when(st)} · ${esc(st.venue || "")}</dd>
+      <dl class="dj-slot-meta"><dt>발언자</dt><dd>${who(st)}</dd><dt>일시·장소</dt><dd>${when(st)}${SEP}${esc(st.venue || "")}</dd>
       <dt>출처</dt><dd>${srcLink(st)} ${badge(st.verification)}</dd></dl></div></section>`;
   }
   document.addEventListener("click", (e) => {
@@ -133,7 +134,7 @@ window.DJ = (function() {
     const mine = sts.filter((s) => s.member_id === m.id);
     const body = mine.length ? mine.map((s) => recordHTML(s, { noWho: false })).join("") : `<section class="dj-slot empty"><div class="dj-slot-quote">이 전시의 수록 기준(‘고유 권한’·‘통치행위’·‘탄핵소추권’ 관련 1차 출처 발언)에 해당하는 기록이 없습니다.</div></section>`;
     return `<header class="dj-m-head"><div class="dj-m-photo">${photo(m)}</div>
-      <div><p class="dj-m-party">${esc(m.party)} · ${esc(m.role || "공동발의자")}</p><h2 class="dj-m-name" id="dj-m-title">${esc(m.name)}</h2>
+      <div><p class="dj-m-party">${esc(m.party)}${SEP}${esc(m.role || "공동발의자")}</p><h2 class="dj-m-name" id="dj-m-title">${esc(m.name)}</h2>
       <p class="dj-m-sub">${esc(m.district || "")}${m.sample ? ' <span class="dj-badge sample">예시</span>' : ""}</p></div></header>
       <div class="dj-m-body dj-m-list">${body}</div>
       <p class="dj-m-foot">대법원장 탄핵소추안 <b>공동발의자</b> 명단입니다. 무기명 투표라 개인별 표결 내용은 공개되지 않습니다. · 오류 제보 자리</p>`;

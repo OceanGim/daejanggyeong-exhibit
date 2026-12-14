@@ -427,16 +427,16 @@ html.dj-static .car .ctl {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(17, 17, 17, .55);
-  color: #fff;
+  border-radius: 2px;
+  background: var(--wood-d);
+  color: var(--paper);
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: background .2s;
 }
 .arw:hover {
-  background: rgba(17, 17, 17, .78);
+  background: var(--wood);
 }
 .arw.l {
   left: 10px;
@@ -452,8 +452,7 @@ html.dj-static .car .ctl {
   outline-offset: 2px;
 }
 .ctl.ctl-b {
-  margin: 14px 0 0;
-  justify-content: space-between;
+  display: none;
 }
 html.dj-static .car .arw {
   display: none;
@@ -469,13 +468,13 @@ html.dj-static .car .arw {
     top: 5px;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    background: rgba(17, 17, 17, .62);
+    border-radius: 2px;
+    background: var(--wood-d);
     z-index: -1;
     transition: background .2s;
   }
   .arw:hover::before {
-    background: rgba(17, 17, 17, .82);
+    background: var(--wood);
   }
   .arw.l {
     left: 0;
@@ -578,7 +577,6 @@ html.dj-static .car .blk {
   position: relative;
   text-align: left;
   transition: box-shadow .2s;
-  animation: ink .4s both;
 }
 .dj-card:hover .pc,
 .dj-card:focus-visible .pc {
@@ -635,12 +633,12 @@ html.dj-static .car .blk {
   white-space: nowrap;
 }
 .pl .pd {
-  display: inline-block;
-  white-space: nowrap;
-  font-weight: 600;
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
 }
 .legend .pl {
-  display: inline;
+  display: inline-block;
   font: inherit;
   color: inherit;
 }
@@ -1072,6 +1070,23 @@ html.dj-static .car .blk {
     border-radius: 0;
   }
 }
+.dj-chip,
+.dj-badge,
+.dj-search,
+.dj-fold-btn {
+  border-radius: 2px;
+}
+.dj-chip.on {
+  box-shadow: inset 0 -3px 0 var(--seal);
+}
+.dj-sep {
+  font-size: 0;
+}
+.dj-sep::after {
+  content: "";
+  display: inline-block;
+  inline-size: 12px;
+}
 @media (prefers-reduced-motion: reduce) {
   .pc,
   .v1 .dj-panel {
@@ -1100,7 +1115,7 @@ html.dj-static .car .blk {
   </div>
 
   <section class="sec" id="special"><div class="wrap">
-    <p class="sec-no">第 一 板 · 特別展示</p>
+    <p class="sec-no">第 一 卷 · 特別展示</p>
     <h2 class="brush">대통령 특별전시</h2>
     <div class="car" role="region" aria-roledescription="넘김 전시" aria-label="대통령 특별전시">
       <div class="blk" data-blk role="group" aria-label="구간 바로 가기"></div>
@@ -1124,7 +1139,7 @@ html.dj-static .car .blk {
       <div><p class="sec-no">第 二 卷</p><h2 class="brush">탄핵소추안 공동발의자</h2></div>
       <p class="count"><span class="nw"><b data-mcount>180</b> 명</span></p>
     </div>
-    <p class="legend"><span class="pl"><b>그때</b> <span class="pd">— 2024.12~2025.04 윤석열 탄핵 국면</span></span><span class="pl"><b>지금</b> <span class="pd">— 2026.11~12 대법원장 탄핵소추</span></span></p>
+    <p class="legend"><span class="pl"><b>그때</b> <span class="pd">2024.12~2025.04 윤석열 탄핵 국면</span></span><span class="pl"><b>지금</b> <span class="pd">2026.11~12 대법원장 탄핵소추</span></span></p>
     <div class="bar"><div class="dj-chips" data-mchips role="group" aria-label="소속 정당별 보기"></div><input class="dj-search" data-msearch type="search" placeholder="이름·지역구 검색" aria-label="공동발의자 이름·지역구 검색"></div>
     <div class="dj-grid" data-mgrid></div>
     <div class="more" data-more hidden><button type="button" data-more-btn>더 보기</button><span data-more-n aria-live="polite"></span></div>
@@ -1171,7 +1186,7 @@ function photoSlot(id, alt, tone) {
   return `<span class="ph${tone ? " alt" : ""}">${SIL}${img}</span>`;
 }
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : "";
-const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.11~12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">— ${b}</span>`);
+const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.11~12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">${b}</span>`);
 function side(x, l) {
   x = x || { st: "pending" };
   if (x.st === "own" && x.t && x.u) return `<div class="pi" data-st="own"><p class="pl">${l}</p><p class="pq">${nw2("“" + x.t + "”")}</p><p class="ps">${x.press ? `<span class="dj-badge press">기사 확인</span> ` : ""}<span class="nw">${esc(ymd(x.d))}</span> · ${esc(x.src || "")} · ${link(x.u, x.press ? "기사 원문 ↗" : "원문 ↗")}</p></div>`;
@@ -1249,7 +1264,7 @@ function presPlate(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
   return `<article class="pres" data-id="${esc(s.id)}"><div class="plate"><div class="plate-in"><div class="ph-wrap">${photoSlot(s.id, `${s.who} 사진 · 경판 ${pn(i)}`, i % 2)}</div>
-    <div class="c"><p class="bk">${esc((BLK[s.b] || ["", ""]).join(" — "))}</p><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span> · <span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
+    <div class="c"><p class="bk">${esc((BLK[s.b] || ["", ""]).join(" — "))}</p><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span><span class="dj-sep"> · </span><span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
 }
 function carousel() {
   const tr = document.querySelector("[data-pres]");
@@ -1290,7 +1305,7 @@ function carousel() {
     const d = S.filter((s) => s.b === b).map((s) => s.d.slice(0, 7).replace("-", "."));
     return d[0] === d[d.length - 1] ? d[0] : `${d[0]} ~ ${d[d.length - 1]}`;
   };
-  blk.innerHTML = BK.map((b) => `<button type="button" data-b="${b}" aria-pressed="false">${esc(BLK[b].join(" — "))}<small>${esc(span(b))} · ${S.filter((s) => s.b === b).length}장</small></button>`).join("");
+  blk.innerHTML = BK.map((b) => `<button type="button" data-b="${b}" aria-pressed="false">${esc(BLK[b].join(" — "))}<small>${esc(span(b))}<span class="dj-sep"> · </span>${S.filter((s) => s.b === b).length}장</small></button>`).join("");
   blk.addEventListener("click", (e) => {
     const x = e.target.closest("[data-b]");
     if (x) go(first(x.dataset.b));

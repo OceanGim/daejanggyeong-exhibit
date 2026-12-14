@@ -1246,6 +1246,71 @@ html.sx .sx-stage {
 html.sx .scr {
   pointer-events: auto;
 }
+.hg {
+  position: relative;
+}
+.boards {
+  --bw:min(1080px,calc(100vw - 2 * var(--gut) - 80px));
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 12px calc((100% - var(--bw)) / 2) 28px;
+  outline: 0;
+}
+.boards::-webkit-scrollbar {
+  display: none;
+}
+.boards:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--blue);
+}
+.boards .board {
+  flex: 0 0 var(--bw);
+  scroll-snap-align: center;
+}
+.boards .board + .board {
+  margin-top: 0;
+}
+.boards .div {
+  flex: 0 0 auto;
+  writing-mode: vertical-rl;
+  align-self: stretch;
+  margin: 0;
+  padding: 8px 0;
+  gap: 12px;
+  font-size: 26px;
+}
+.boards .div:first-child {
+  margin-top: 0;
+}
+.boards .div::after {
+  width: 1px;
+  height: auto;
+  min-width: 0;
+  min-height: 24px;
+}
+html.hx .hg-track {
+  height: calc(100vh + var(--hd,0px));
+  height: calc(100svh + var(--hd,0px));
+}
+html.hx .hg-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+html.hx .boards {
+  scroll-snap-type: none;
+}
 html.sx .sx-after {
   margin-top: calc(-1 * var(--gap,0px));
 }
@@ -1761,6 +1826,15 @@ html.sx .scr .r3 {
   .board + .board {
     margin-top: 24px;
   }
+  .boards {
+    --bw:calc(100vw - 64px);
+    gap: 14px;
+    padding-bottom: 20px;
+  }
+  .boards .div {
+    font-size: 18px;
+    gap: 8px;
+  }
   .bp .fn {
     font-size: 13px;
     padding: 6px 14px;
@@ -1900,7 +1974,7 @@ html.sx .scr .r3 {
         <i class="rod lo" aria-hidden="true"></i>
       </div>
     </div></div></div>
-    <div class="wrap sx-after"><div class="boards" data-boards></div></div>
+    <div class="hg sx-after"><div class="hg-track" data-hg><div class="hg-stage" data-hgs><div class="boards" data-boards tabindex="0" role="region" aria-label="대통령 특별전시 판"></div></div></div></div>
   </section>
   <p class="prog" data-prog aria-hidden="true"></p>
 
@@ -2177,15 +2251,15 @@ function boards() {
     seen[p.file] = s.id;
   });
   box.querySelectorAll(".ph img").forEach((im) => {
-    const fit = () => {
+    const fit2 = () => {
       if (im.naturalWidth && im.parentElement) im.parentElement.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight;
     };
-    im.complete ? fit() : im.addEventListener("load", fit, { once: true });
+    im.complete ? fit2() : im.addEventListener("load", fit2, { once: true });
   });
   const els = [...box.querySelectorAll(".board")];
   const sec = document.getElementById("special");
   const H = document.documentElement, track = document.querySelector("[data-sx]"), stage = document.querySelector("[data-sxs]"), scr = document.querySelector("[data-scr]");
-  const off = els.map(() => 0);
+  const hg = document.querySelector("[data-hg]"), slides = [...box.children];
   const fitSx = () => {
     H.classList.remove("sx");
     if (RM.matches) return;
@@ -2195,64 +2269,150 @@ function boards() {
     sec.style.setProperty("--gap", Math.max(0, Math.round((innerHeight - scr.offsetHeight) / 2 - 48)) + "px");
     H.classList.add("sx");
   };
-  fitSx();
+  let ctr = [], maxL = 0;
+  const fitHx = () => {
+    H.classList.remove("hx");
+    maxL = Math.max(0, box.scrollWidth - box.clientWidth);
+    ctr = els.map((el) => el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2);
+    if (RM.matches) return;
+    if (Math.max(...els.map((el) => el.offsetHeight)) > innerHeight - 40) return;
+    hg.style.setProperty("--hd", Math.round(N * 0.75 * innerHeight) + "px");
+    H.classList.add("hx");
+  };
+  const fit = () => {
+    fitSx();
+    fitHx();
+  };
+  fit();
   const prog = document.querySelector("[data-prog]");
-  let raf = 0, last = "";
+  const HOLD = 0.2, cl = (v, a, b) => Math.min(b, Math.max(a, v));
+  const lOf = (p) => {
+    const s = cl(p, 0, 1) * (N - 1), k = Math.min(N - 2, Math.floor(s)), f = cl((s - k - HOLD) / (1 - 2 * HOLD), 0, 1);
+    return cl(ctr[k] + (ctr[k + 1] - ctr[k]) * f, 0, maxL);
+  };
+  const pOf = (L) => {
+    let k = 0;
+    while (k < N - 2 && L >= ctr[k + 1]) k++;
+    const f = cl((L - ctr[k]) / Math.max(1, ctr[k + 1] - ctr[k]), 0, 1);
+    return cl((k + HOLD + f * (1 - 2 * HOLD)) / (N - 1), 0, 1);
+  };
+  const yFor = (L) => {
+    const r = hg.getBoundingClientRect();
+    return scrollY + r.top + pOf(L) * (r.height - innerHeight);
+  };
+  let raf = 0, last = "", ours = -9, userT = 0;
   const tick = () => {
     raf = 0;
-    const vh = innerHeight, mid = vh / 2, r = sec.getBoundingClientRect();
-    const sx = H.classList.contains("sx"), tr = track.getBoundingClientRect();
-    const tops = els.map((el, k) => el.getBoundingClientRect().top - off[k]), lastH = els[N - 1].offsetHeight;
+    const vh = innerHeight, mid = vh / 2;
+    const sx = H.classList.contains("sx"), hx = H.classList.contains("hx"), tr = track.getBoundingClientRect(), hr = hg.getBoundingClientRect();
     if (sx) {
       const p = Math.min(1, Math.max(0, (vh * 0.5 - tr.top) / Math.max(1, tr.height - vh * 0.5)));
       stage.style.setProperty("--u", Math.min(1, p / 0.7).toFixed(4));
-      tops.forEach((t, k) => {
-        const q = Math.min(1, Math.max(0, (vh * 0.96 - t) / (vh * 0.32)));
-        off[k] = (1 - q) * 40;
-        els[k].style.opacity = q.toFixed(3);
-        els[k].style.transform = off[k] ? `translateY(${off[k].toFixed(1)}px)` : "";
-      });
-    } else if (off.some(Boolean) || els[0].style.opacity) {
-      els.forEach((el, k) => {
-        off[k] = 0;
-        el.style.opacity = el.style.transform = "";
-      });
     }
-    const a = tops[0] < mid && tops[N - 1] + lastH > mid;
-    let i = 0;
-    tops.forEach((t, k) => {
-      if (t < mid) i = k;
+    let L = box.scrollLeft;
+    if (hx && performance.now() - userT > 180) {
+      const want = lOf(-hr.top / Math.max(1, hr.height - vh));
+      if (Math.abs(want - L) > 1) {
+        ours = want;
+        box.scrollLeft = want;
+        L = want;
+      }
+    }
+    let i = 0, best = 1e9;
+    ctr.forEach((c, k) => {
+      const d = Math.abs(c - L);
+      if (d < best) {
+        best = d;
+        i = k;
+      }
     });
-    prog.classList.toggle("on", a && r.top < mid);
+    if (hx) els.forEach((el, k) => {
+      const d = Math.min(1, Math.abs(ctr[k] - L) / Math.max(1, box.clientWidth));
+      el.style.opacity = (1 - d * 0.5).toFixed(3);
+      el.style.transform = d > 2e-3 ? `scale(${(1 - d * 0.06).toFixed(4)})` : "";
+    });
+    else if (els[0].style.opacity) els.forEach((el) => el.style.opacity = el.style.transform = "");
+    const br = box.getBoundingClientRect(), a = br.top < mid && br.bottom > mid;
+    prog.classList.toggle("on", a);
     const key = a ? i : -1;
     if (key === last) return;
     last = key;
     if (a) prog.innerHTML = `<b>${pn(i)}</b> / ${String(N).padStart(2, "0")}<span class="k">${esc(BLK[B[i]].join(" — "))}</span>`;
     jump.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("on", a && x.dataset.b === B[i]));
   };
-  addEventListener("scroll", () => {
+  const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);
+  };
+  box.addEventListener("scroll", () => {
+    if (Math.abs(box.scrollLeft - ours) <= 1.5) {
+      req();
+      return;
+    }
+    userT = performance.now();
+    ours = -9;
+    if (H.classList.contains("hx")) {
+      const y = yFor(box.scrollLeft);
+      if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: "instant" });
+    }
+    req();
   }, { passive: true });
+  const goTo = (k, smooth) => {
+    const L = Math.min(maxL, Math.max(0, ctr[k]));
+    if (H.classList.contains("hx")) scrollTo({ top: yFor(L), behavior: smooth && !RM.matches ? "smooth" : "instant" });
+    else {
+      box.scrollTo({ left: L, behavior: smooth && !RM.matches ? "smooth" : "instant" });
+      box.scrollIntoView({ block: "center", behavior: smooth && !RM.matches ? "smooth" : "instant" });
+    }
+  };
+  const firstOf = (id) => {
+    const h = document.getElementById(id);
+    if (!h || !h.classList.contains("div")) return -1;
+    return els.indexOf(h.nextElementSibling);
+  };
+  jump.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-b]");
+    if (!a) return;
+    const k = firstOf("b-" + a.dataset.b);
+    if (k < 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    goTo(k, true);
+    history.replaceState(null, "", "#b-" + a.dataset.b);
+  });
+  addEventListener("scroll", req, { passive: true });
   let rw = innerWidth;
   addEventListener("resize", () => {
     if (innerWidth !== rw) {
       rw = innerWidth;
-      fitSx();
+      fit();
     }
-    if (!raf) raf = requestAnimationFrame(tick);
+    req();
   });
   RM.addEventListener && RM.addEventListener("change", () => {
-    fitSx();
+    fit();
     tick();
   });
+  box.querySelectorAll(".ph img").forEach((im) => im.complete || im.addEventListener("load", () => {
+    fitHx();
+    req();
+  }, { once: true }));
   document.fonts && document.fonts.ready.then(() => {
-    fitSx();
+    fit();
     tick();
   });
   tick();
   if (location.hash) {
-    const t = document.getElementById(location.hash.slice(1));
-    if (t && t.closest("#special")) t.scrollIntoView({ behavior: "instant", block: "start" });
+    const id = location.hash.slice(1), k = firstOf(id), t = document.getElementById(id);
+    if (k >= 0) {
+      goTo(k, false);
+      const again = () => {
+        fit();
+        goTo(k, false);
+      };
+      document.fonts && document.fonts.ready.then(again);
+      addEventListener("load", again, { once: true });
+      setTimeout(again, 400);
+    } else if (t && t.closest("#special")) t.scrollIntoView({ behavior: "instant", block: "start" });
   }
 }
 document.addEventListener("click", (e) => {

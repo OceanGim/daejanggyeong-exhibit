@@ -334,6 +334,15 @@ p,
   flex: none;
   background: var(--card);
 }
+.q .qp {
+  display: block;
+  font-family: "Pretendard Variable", sans-serif;
+  font-weight: 500;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
 .q.dj-pend {
   font-family: var(--font);
   font-weight: 500;
@@ -1093,7 +1102,7 @@ html.dj-static .car .blk {
   <section class="sec" id="special"><div class="wrap">
     <p class="sec-no">第 一 板 · 特別展示</p>
     <h2 class="brush">대통령 특별전시</h2>
-    <p class="sub">두 구간으로 나눠 걸었습니다. 옆으로 넘기면 경판이 한 장씩 바뀌고, 사진도 <span class="nw">함께 바뀝니다.</span> 경판마다 발언 출처를 <span class="nw">함께 적습니다.</span></p>
+    <p class="sub">세 구간으로 나눠 걸었습니다. 옆으로 넘기면 경판이 한 장씩 바뀌고, 사진도 <span class="nw">함께 바뀝니다.</span> 경판마다 발언 출처를 <span class="nw">함께 적습니다.</span></p>
     <div class="car" role="region" aria-roledescription="넘김 전시" aria-label="대통령 특별전시">
       <div class="blk" data-blk role="group" aria-label="구간 바로 가기"></div>
       <div class="ctl">
@@ -1241,12 +1250,12 @@ function members(data) {
   };
   draw();
 }
-const BLK = { then: ["그때", "윤석열 탄핵 국면에서"], now: ["지금", "본인 사건에 관해"] };
+const BLK = { then: ["그때"], after: ["판결 뒤"], now: ["지금"] };
 function presPlate(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
   return `<article class="pres" data-id="${esc(s.id)}"><div class="plate"><div class="plate-in"><div class="ph-wrap">${photoSlot(s.id, `${s.who} 사진 · 경판 ${pn(i)}`, i % 2)}</div>
-    <div class="c"><p class="bk">${esc((BLK[s.b] || ["", ""]).join(" — "))}</p><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span> · <span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
+    <div class="c"><p class="bk">${esc((BLK[s.b] || ["", ""]).join(" — "))}</p><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span> · <span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
 }
 function carousel() {
   const tr = document.querySelector("[data-pres]");

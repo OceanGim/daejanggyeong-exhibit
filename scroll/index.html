@@ -1467,6 +1467,7 @@ setHd();
 addEventListener("resize", setHd);
 if (document.fonts) document.fonts.ready.then(setHd);
 DJ.init({ modalClass: "v4", grid: document.createElement("div"), card: () => "" }).then((data) => {
+  document.querySelectorAll("[data-range]").forEach((el) => el.textContent = "2024.07 ~ 2026.12");
   members(data);
   boards();
 });

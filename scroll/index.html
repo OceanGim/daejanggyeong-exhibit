@@ -2343,7 +2343,7 @@ function boards() {
   const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);
   };
-  let inT = location.hash ? performance.now() + 1500 : -1e9;
+  let inT = /^#b-(then|after|now)$/.test(location.hash) ? performance.now() + 1500 : -1e9;
   const mark = () => {
     inT = performance.now();
   };
@@ -2360,6 +2360,7 @@ function boards() {
       return;
     }
     userT = performance.now();
+    inT = Math.max(inT, userT);
     if (H.classList.contains("hx")) {
       const y = yFor(box.scrollLeft);
       if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: "instant" });

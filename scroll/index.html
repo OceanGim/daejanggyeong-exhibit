@@ -2343,13 +2343,23 @@ function boards() {
   const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);
   };
+  let inT = location.hash ? performance.now() + 1500 : -1e9;
+  const mark = () => {
+    inT = performance.now();
+  };
+  ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach((t) => box.addEventListener(t, mark, { passive: true }));
   box.addEventListener("scroll", () => {
     if (Math.abs(box.scrollLeft - ours) <= 1.5) {
       req();
       return;
     }
-    userT = performance.now();
     ours = -9;
+    const hr = hg.getBoundingClientRect();
+    if (performance.now() - inT > 1500 || hr.bottom < 0 || hr.top > innerHeight) {
+      req();
+      return;
+    }
+    userT = performance.now();
     if (H.classList.contains("hx")) {
       const y = yFor(box.scrollLeft);
       if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: "instant" });

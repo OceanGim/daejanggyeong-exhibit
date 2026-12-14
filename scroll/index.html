@@ -1173,7 +1173,6 @@ html.rv .board.in {
 }
 .scr .pp {
   position: relative;
-  padding: 72px 56px 64px;
   text-align: center;
 }
 .scr .pb {
@@ -1191,6 +1190,10 @@ html.rv .board.in {
   inset: 14px 18px;
   border: 1px solid #D8CDB6;
   border-radius: 2px;
+}
+.scr .mk {
+  position: relative;
+  padding: 72px 56px 64px;
 }
 .scr .pc2 {
   position: relative;
@@ -1227,8 +1230,21 @@ html.sx .sx-stage > .wrap {
 html.sx .scr {
   transform: translateY(calc((1 - var(--u,1)) * var(--ph,0px) / 2));
 }
-html.sx .scr .pp {
-  clip-path: inset(-60px -60px calc((1 - var(--u,1)) * 100%) -60px);
+html.sx .scr .pb {
+  transform: scaleY(var(--u,1));
+}
+html.sx .scr .mk {
+  overflow: hidden;
+  transform: translateY(calc((var(--u,1) - 1) * var(--ph,0px)));
+}
+html.sx .scr .pc2 {
+  transform: translateY(calc((1 - var(--u,1)) * var(--ph,0px)));
+}
+html.sx .sx-stage {
+  pointer-events: none;
+}
+html.sx .scr {
+  pointer-events: auto;
 }
 html.sx .sx-after {
   margin-top: calc(-1 * var(--gap,0px));
@@ -1493,7 +1509,7 @@ html.sx .scr .r3 {
   .h2 {
     font-size: 26px;
   }
-  .scr .pp {
+  .scr .mk {
     padding: 32px 18px 30px;
   }
   .scr .h2 {
@@ -1876,11 +1892,11 @@ html.sx .scr .r3 {
     <div class="sx-track" data-sx><div class="sx-stage" data-sxs><div class="wrap">
       <div class="scr" data-scr>
         <i class="rod" aria-hidden="true"></i>
-        <div class="pp"><span class="pb" aria-hidden="true"></span><div class="pc2">
+        <div class="pp"><span class="pb" aria-hidden="true"></span><div class="mk"><div class="pc2">
           <p class="label r1">특별전시</p>
           <h2 class="h2 r2" id="special-h">대통령 특별전시</h2>
           <nav class="jump r3" data-jump aria-label="구간 바로 가기"></nav>
-        </div></div>
+        </div></div></div>
         <i class="rod lo" aria-hidden="true"></i>
       </div>
     </div></div></div>
@@ -2186,9 +2202,9 @@ function boards() {
     raf = 0;
     const vh = innerHeight, mid = vh / 2, r = sec.getBoundingClientRect();
     const sx = H.classList.contains("sx"), tr = track.getBoundingClientRect();
-    const tops = els.map((el, k) => el.getBoundingClientRect().top - off[k]);
+    const tops = els.map((el, k) => el.getBoundingClientRect().top - off[k]), lastH = els[N - 1].offsetHeight;
     if (sx) {
-      const p = Math.min(1, Math.max(0, -tr.top / Math.max(1, tr.height - vh)));
+      const p = Math.min(1, Math.max(0, (vh * 0.5 - tr.top) / Math.max(1, tr.height - vh * 0.5)));
       stage.style.setProperty("--u", Math.min(1, p / 0.7).toFixed(4));
       tops.forEach((t, k) => {
         const q = Math.min(1, Math.max(0, (vh * 0.96 - t) / (vh * 0.32)));
@@ -2202,7 +2218,7 @@ function boards() {
         el.style.opacity = el.style.transform = "";
       });
     }
-    const a = tops[0] < mid && tops[N - 1] + els[N - 1].offsetHeight > mid;
+    const a = tops[0] < mid && tops[N - 1] + lastH > mid;
     let i = 0;
     tops.forEach((t, k) => {
       if (t < mid) i = k;
@@ -2226,6 +2242,10 @@ function boards() {
     if (!raf) raf = requestAnimationFrame(tick);
   });
   RM.addEventListener && RM.addEventListener("change", () => {
+    fitSx();
+    tick();
+  });
+  document.fonts && document.fonts.ready.then(() => {
     fitSx();
     tick();
   });

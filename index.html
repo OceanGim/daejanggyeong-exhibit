@@ -910,6 +910,14 @@ html.dj-static .car .blk {
   aspect-ratio: 3/2;
   width: 100%;
 }
+.plate .ph img {
+  object-fit: contain;
+}
+.plate .ph-wrap .cap {
+  background: transparent;
+  padding: 6px 10px 0;
+  text-align: right;
+}
 .meta .src {
   color: var(--body);
 }
@@ -1118,7 +1126,6 @@ html.dj-static .car .blk {
     <p class="sec-no">第 一 卷 · 特別展示</p>
     <h2 class="brush">대통령 특별전시</h2>
     <div class="car" role="region" aria-roledescription="넘김 전시" aria-label="대통령 특별전시">
-      <div class="blk" data-blk role="group" aria-label="구간 바로 가기"></div>
       <div class="ctl">
         <div class="btns"><button type="button" data-prev aria-label="이전 경판">◀ 이전</button><button type="button" data-next aria-label="다음 경판">다음 ▶</button></div>
         <p class="cnt" data-cnt aria-live="polite"></p>
@@ -1259,12 +1266,11 @@ function members(data) {
   };
   draw();
 }
-const BLK = { then: ["그때"], after: ["판결 뒤"], now: ["지금"] };
 function presPlate(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
-  return `<article class="pres" data-id="${esc(s.id)}"><div class="plate"><div class="plate-in"><div class="ph-wrap">${photoSlot(s.id, `${s.who} 사진 · 경판 ${pn(i)}`, i % 2)}</div>
-    <div class="c"><p class="bk">${esc((BLK[s.b] || ["", ""]).join(" — "))}</p><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span><span class="dj-sep"> · </span><span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
+  return `<article class="pres" data-id="${esc(s.id)}"><div class="plate"><div class="plate-in"><div class="ph-wrap">${photoSlot(s.id, `${s.who} 사진 · 경판 ${pn(i)}`, i % 2)}${photoOf(s.id) && photoOf(s.id).cap ? `<span class="cap">${esc(photoOf(s.id).cap)}</span>` : ""}</div>
+    <div class="c"><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span><span class="dj-sep"> · </span><span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></div></div></article>`;
 }
 function carousel() {
   const tr = document.querySelector("[data-pres]");
@@ -1298,18 +1304,7 @@ function carousel() {
   });
   if (document.fonts) document.fonts.ready.then(fitH);
   const car = tr.closest(".car"), prevs = [...car.querySelectorAll("[data-prev]")], nexts = [...car.querySelectorAll("[data-next]")], cnts = [...car.querySelectorAll("[data-cnt]")], dots = car.querySelector("[data-dots]");
-  const B = S.map((s) => s.b), first = (b) => B.indexOf(b);
-  dots.innerHTML = slides.map((_, i) => `<i class="${i ? "" : "on"}${i && B[i] !== B[i - 1] ? " b2" : ""}"></i>`).join("");
-  const blk = document.querySelector("[data-blk]"), BK = Object.keys(BLK).filter((b) => first(b) >= 0);
-  const span = (b) => {
-    const d = S.filter((s) => s.b === b).map((s) => s.d.slice(0, 7).replace("-", "."));
-    return d[0] === d[d.length - 1] ? d[0] : `${d[0]} ~ ${d[d.length - 1]}`;
-  };
-  blk.innerHTML = BK.map((b) => `<button type="button" data-b="${b}" aria-pressed="false">${esc(BLK[b].join(" — "))}<small>${esc(span(b))}<span class="dj-sep"> · </span>${S.filter((s) => s.b === b).length}장</small></button>`).join("");
-  blk.addEventListener("click", (e) => {
-    const x = e.target.closest("[data-b]");
-    if (x) go(first(x.dataset.b));
-  });
+  dots.innerHTML = slides.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
   slides.forEach((s, i) => {
     s.setAttribute("role", "group");
     s.setAttribute("aria-roledescription", "경판");
@@ -1329,7 +1324,6 @@ function carousel() {
     cur = i;
     cnts.forEach((c) => c.innerHTML = `${pn(i)} <span>/ ${String(N).padStart(2, "0")}</span>`);
     [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
-    blk.querySelectorAll("[data-b]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.b === B[i]));
     const fo = document.activeElement;
     prevs.forEach((b) => b.disabled = i === 0);
     nexts.forEach((b) => b.disabled = i === N - 1);

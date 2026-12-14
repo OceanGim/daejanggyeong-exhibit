@@ -1009,11 +1009,7 @@ p,
   color: #B4BFCB;
 }
 .bp .fn {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
+  position: static;
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -1029,8 +1025,9 @@ p,
   font-weight: 700;
   letter-spacing: 0;
 }
-.bp .fn span {
+.bp .fn .cr {
   opacity: .85;
+  font-size: 13px;
 }
 .qa {
   --ink:#FBFBFB;
@@ -1975,7 +1972,7 @@ html.sx .scr .r3 {
         <div class="pp"><span class="pb" aria-hidden="true"></span><div class="mk"><div class="pc2">
           <p class="label r1">특별전시</p>
           <h2 class="h2 r2" id="special-h">대통령 특별전시</h2>
-          <nav class="jump r3" data-jump aria-label="구간 바로 가기"></nav>
+          <nav class="jump r3" data-jump aria-label="전시 바로 가기"></nav>
         </div></div></div>
         <i class="rod lo" aria-hidden="true"></i>
       </div>
@@ -2227,28 +2224,25 @@ function theatre(data) {
     f.focus({ preventScroll: true });
   });
 }
-const BLK = { then: ["그때"], after: ["판결 뒤"], now: ["지금"] };
+const THEME = "보복·재판";
 function board(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
-  const bk = (BLK[s.b] || [""]).join(" — "), no = `${pn(i)} / ${String(N).padStart(2, "0")}`;
-  return `<article class="board" id="p-${pn(i)}" data-id="${esc(s.id)}" data-b="${esc(s.b)}" aria-label="${no} · ${esc(bk)}">
-    <div class="bp">${photoSlot(s.id, `${s.who} 사진 · ${pn(i)}`).replace('loading="lazy"', 'loading="eager"')}<p class="fn" aria-hidden="true"><b>${no}</b><span>${esc(bk)}</span></p></div>
+  const no = `${pn(i)} / ${String(N).padStart(2, "0")}`, p = photoOf(s.id);
+  return `<article class="board" id="p-${pn(i)}" data-id="${esc(s.id)}" aria-label="${no}">
+    <div class="bp">${photoSlot(s.id, `${s.who} 사진 · ${pn(i)}`).replace('loading="lazy"', 'loading="eager"')}<p class="fn"><b aria-hidden="true">${no}</b>${p && p.cap ? `<span class="cr">${esc(p.cap)}</span>` : ""}</p></div>
     <div class="qa"><p class="who"><b>${esc(s.who)}</b><span class="nw">${esc(s.role)}</span> · <span class="nw">${esc(ymd(s.d))}</span></p><p class="q">${s.qp ? `<span class="qp">${esc(s.qp)}</span> ` : ""}${nw2("“" + s.t + "”")}</p><p class="meta">${badge}</p></div></article>`;
 }
 function boards() {
   const box = document.querySelector("[data-boards]");
   if (!box) return;
-  const S = R6.president.slice(), N = S.length, B = S.map((s) => s.b);
-  const span = (b) => {
-    const d = S.filter((s) => s.b === b).map((s) => s.d.slice(0, 7).replace("-", "."));
-    return d[0] === d[d.length - 1] ? d[0] : `${d[0]} ~ ${d[d.length - 1]}`;
-  };
-  const BK = Object.keys(BLK).filter((b) => B.includes(b)), cnt = (b) => B.filter((x) => x === b).length;
-  box.innerHTML = S.map((s, i) => (i === 0 || B[i] !== B[i - 1] ? `<h3 class="div" id="b-${esc(s.b)}">${esc(BLK[s.b].join(" — "))} <small>${esc(span(s.b))}<span class="dj-sep"> · </span>${cnt(s.b)}장</small></h3>` : "") + board(s, i, N)).join("");
+  const S = R6.president.slice(), N = S.length;
+  const ym = (s) => s.d.slice(0, 7).replace("-", "."), span = N ? ym(S[0]) === ym(S[N - 1]) ? ym(S[0]) : `${ym(S[0])} ~ ${ym(S[N - 1])}` : "";
+  const sub = `<small>${esc(span)}<span class="dj-sep"> · </span>${N}장</small>`;
+  box.innerHTML = `<h3 class="div" id="b-all">${esc(THEME)} ${sub}</h3>` + S.map((s, i) => board(s, i, N)).join("");
   document.querySelectorAll("[data-pcount]").forEach((el) => el.textContent = N);
   const jump = document.querySelector("[data-jump]");
-  jump.innerHTML = BK.map((b) => `<a href="#b-${b}" data-b="${b}">${esc(BLK[b].join(" — "))}<small>${esc(span(b))}<span class="dj-sep"> · </span>${cnt(b)}장</small></a>`).join("");
+  jump.innerHTML = `<a href="#b-all" data-b="all">${esc(THEME)}${sub}</a>`;
   const seen = {};
   S.forEach((s) => {
     const p = photoOf(s.id);
@@ -2348,8 +2342,8 @@ function boards() {
     const key = a ? i : -1;
     if (key === last) return;
     last = key;
-    if (a) prog.innerHTML = `<b>${pn(i)}</b> / ${String(N).padStart(2, "0")}<span class="k">${esc(BLK[B[i]].join(" — "))}</span>`;
-    jump.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("on", a && x.dataset.b === B[i]));
+    if (a) prog.innerHTML = `<b>${pn(i)}</b> / ${String(N).padStart(2, "0")}`;
+    jump.querySelectorAll("[data-b]").forEach((x) => x.classList.toggle("on", a));
   };
   const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);

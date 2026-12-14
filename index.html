@@ -406,6 +406,57 @@ p,
 html.dj-static .car .ctl {
   display: none;
 }
+.stage {
+  position: relative;
+}
+.arw {
+  position: absolute;
+  top: var(--ay,38%);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 17, 17, .55);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+.arw:hover {
+  background: rgba(17, 17, 17, .78);
+}
+.arw.l {
+  left: 10px;
+}
+.arw.r {
+  right: 10px;
+}
+.arw:disabled {
+  visibility: hidden;
+}
+.arw:focus-visible {
+  outline: 3px solid var(--seal);
+  outline-offset: 2px;
+}
+.ctl.ctl-b {
+  margin: 14px 0 0;
+  justify-content: space-between;
+}
+html.dj-static .car .arw {
+  display: none;
+}
+@media (max-width: 600px) {
+  .arw.l {
+    left: 6px;
+  }
+  .arw.r {
+    right: 6px;
+  }
+}
 .blk {
   display: flex;
   gap: 8px;
@@ -1022,7 +1073,13 @@ html.dj-static .car .blk {
         <p class="cnt" data-cnt aria-live="polite"></p>
         <div class="dots" data-dots aria-hidden="true"></div>
       </div>
+      <div class="stage"><button type="button" class="arw l" data-prev aria-label="이전 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="track" data-pres tabindex="0" aria-label="경판 목록 · 왼쪽·오른쪽 화살표 키로 넘김"></div>
+      <button type="button" class="arw r" data-next aria-label="다음 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <div class="ctl ctl-b">
+        <div class="btns"><button type="button" data-prev aria-label="이전 경판">◀ 이전</button><button type="button" data-next aria-label="다음 경판">다음 ▶</button></div>
+        <p class="cnt" data-cnt aria-hidden="true"></p>
+      </div>
     </div>
   </div></section>
 
@@ -1080,8 +1137,7 @@ const photoOf = (id) => {
 function photoSlot(id, alt, tone) {
   const p = photoOf(id);
   const img = p ? `<img src="${esc(p.file)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
-  const cap = p ? `<span class="cap">${[p.cap || ""].concat(p.kind ? p.kind.split(" · ") : []).map((x, k) => `<span class="cs">${k ? "· " : ""}${esc(x)}</span>`).join(" ")}</span>` : "";
-  return `<span class="ph${tone ? " alt" : ""}">${SIL}${img}</span>${cap}`;
+  return `<span class="ph${tone ? " alt" : ""}">${SIL}${img}</span>`;
 }
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : "";
 const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.11~12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">— ${b}</span>`);
@@ -1181,9 +1237,16 @@ function carousel() {
   });
   const slides = [...tr.children], N = slides.length;
   let cur = -1;
+  const stage = tr.parentElement;
   const fitH = () => {
     const s = slides[Math.max(0, cur)];
-    if (s) tr.style.height = s.offsetHeight + "px";
+    if (!s) return;
+    tr.style.height = s.offsetHeight + "px";
+    const ph = s.querySelector(".ph-wrap");
+    if (ph && stage) {
+      const a = ph.getBoundingClientRect(), b = s.getBoundingClientRect();
+      stage.style.setProperty("--ay", Math.round(a.top - b.top + a.height / 2) + "px");
+    }
   };
   tr.querySelectorAll(".ph img").forEach((im) => {
     const fit = () => {
@@ -1193,7 +1256,7 @@ function carousel() {
     im.complete ? fit() : im.addEventListener("load", fit, { once: true });
   });
   if (document.fonts) document.fonts.ready.then(fitH);
-  const prev = document.querySelector("[data-prev]"), next = document.querySelector("[data-next]"), cnt = document.querySelector("[data-cnt]"), dots = document.querySelector("[data-dots]");
+  const car = tr.closest(".car"), prevs = [...car.querySelectorAll("[data-prev]")], nexts = [...car.querySelectorAll("[data-next]")], cnts = [...car.querySelectorAll("[data-cnt]")], dots = car.querySelector("[data-dots]");
   const B = S.map((s) => s.b), first = (b) => B.indexOf(b);
   dots.innerHTML = slides.map((_, i) => `<i class="${i ? "" : "on"}${i && B[i] !== B[i - 1] ? " b2" : ""}"></i>`).join("");
   const blk = document.querySelector("[data-blk]"), BK = Object.keys(BLK).filter((b) => first(b) >= 0);
@@ -1217,11 +1280,13 @@ function carousel() {
     const i = idx();
     if (i === cur) return;
     cur = i;
-    cnt.innerHTML = `${pn(i)} <span>/ ${String(N).padStart(2, "0")}</span>`;
+    cnts.forEach((c) => c.innerHTML = `${pn(i)} <span>/ ${String(N).padStart(2, "0")}</span>`);
     [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i));
     blk.querySelectorAll("[data-b]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.b === B[i]));
-    prev.disabled = i === 0;
-    next.disabled = i === N - 1;
+    const fo = document.activeElement;
+    prevs.forEach((b) => b.disabled = i === 0);
+    nexts.forEach((b) => b.disabled = i === N - 1);
+    if (fo && fo.disabled) tr.focus({ preventScroll: true });
     slides.forEach((s, k) => {
       s.inert = k !== i;
       s.setAttribute("aria-hidden", k !== i);
@@ -1237,8 +1302,8 @@ function carousel() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(paint);
   }, { passive: true });
-  prev.addEventListener("click", () => go(idx() - 1));
-  next.addEventListener("click", () => go(idx() + 1));
+  prevs.forEach((b) => b.addEventListener("click", () => go(idx() - 1)));
+  nexts.forEach((b) => b.addEventListener("click", () => go(idx() + 1)));
   tr.addEventListener("keydown", (e) => {
     const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (k) {

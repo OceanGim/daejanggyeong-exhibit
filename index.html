@@ -1307,7 +1307,13 @@ function carousel() {
     s.setAttribute("aria-label", `${pn(i)} / ${String(N).padStart(2, "0")}`);
   });
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const idx = () => Math.max(0, Math.min(N - 1, Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth))));
+  const pos = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+  const idx = () => {
+    const x = tr.scrollLeft;
+    let b = 0;
+    for (let k = 1; k < N; k++) if (Math.abs(pos(k) - x) < Math.abs(pos(b) - x)) b = k;
+    return b;
+  };
   const paint = () => {
     const i = idx();
     if (i === cur) return;
@@ -1319,6 +1325,18 @@ function carousel() {
     prevs.forEach((b) => b.disabled = i === 0);
     nexts.forEach((b) => b.disabled = i === N - 1);
     if (fo && fo.disabled) tr.focus({ preventScroll: true });
+  };
+  let touching = false, idle = 0, done = -1;
+  const settle = () => {
+    if (touching) return;
+    const i = idx();
+    if (Math.abs(tr.scrollLeft - pos(i)) > 1) {
+      go(i);
+      return;
+    }
+    paint();
+    if (done === i) return;
+    done = i;
     slides.forEach((s, k) => {
       s.inert = k !== i;
       s.setAttribute("aria-hidden", k !== i);
@@ -1327,13 +1345,26 @@ function carousel() {
   };
   const go = (i) => {
     i = Math.max(0, Math.min(N - 1, i));
-    tr.scrollTo({ left: i * tr.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    tr.scrollTo({ left: pos(i), behavior: reduce ? "auto" : "smooth" });
   };
   let raf = 0;
   tr.addEventListener("scroll", () => {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(paint);
+    clearTimeout(idle);
+    idle = setTimeout(settle, 160);
   }, { passive: true });
+  tr.addEventListener("touchstart", () => {
+    touching = true;
+    clearTimeout(idle);
+  }, { passive: true });
+  const lift = () => {
+    touching = false;
+    clearTimeout(idle);
+    idle = setTimeout(settle, 160);
+  };
+  tr.addEventListener("touchend", lift, { passive: true });
+  tr.addEventListener("touchcancel", lift, { passive: true });
   prevs.forEach((b) => b.addEventListener("click", () => go(idx() - 1)));
   nexts.forEach((b) => b.addEventListener("click", () => go(idx() + 1)));
   tr.addEventListener("keydown", (e) => {
@@ -1347,10 +1378,11 @@ function carousel() {
     }
   });
   addEventListener("resize", () => {
-    tr.scrollLeft = cur * tr.clientWidth;
+    tr.scrollLeft = pos(Math.max(0, cur));
     fitH();
   });
   paint();
+  settle();
 }
 DJ.init({ modalClass: "v1", grid: document.createElement("div"), card: () => "" }).then((data) => {
   members(data);

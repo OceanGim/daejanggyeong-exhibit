@@ -73,6 +73,16 @@ p,
 .nw {
   white-space: nowrap;
 }
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .wrap {
   max-width: calc(var(--maxw) + var(--gut)*2);
   margin: 0 auto;
@@ -83,6 +93,17 @@ p,
   font-size: 15.5px;
   font-weight: 500;
   color: var(--muted);
+}
+.chip {
+  display: inline-block;
+  background: var(--chip);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  white-space: nowrap;
 }
 .gbar {
   display: block;
@@ -98,13 +119,6 @@ p,
   letter-spacing: -.04em;
   color: var(--ink);
   margin-top: 8px;
-}
-.sub {
-  font-size: 19px;
-  line-height: 1.5;
-  color: #000;
-  margin-top: 14px;
-  max-width: 46em;
 }
 :focus-visible {
   outline: 2px solid var(--blue);
@@ -174,7 +188,7 @@ p,
   line-height: 1.26;
   letter-spacing: -.04em;
   color: var(--ink);
-  margin-top: 14px;
+  margin-top: 18px;
 }
 .hero .gbar {
   margin: 28px 0 24px;
@@ -185,11 +199,16 @@ p,
   color: #000;
   max-width: 34em;
 }
+.hero .rg {
+  font-size: 17.5px;
+  color: var(--sub);
+  margin-top: 8px;
+}
 .hero .dj-disc {
   font-size: 15.5px;
   font-weight: 500;
   color: #000;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .tally {
   display: inline-flex;
@@ -202,19 +221,25 @@ p,
   font-size: 17.5px;
   color: var(--sub);
 }
+.tally .tt,
 .tally a {
   display: block;
   padding: 19px 34px;
   white-space: nowrap;
+}
+.tally .tt {
+  font-weight: 700;
+  color: var(--ink);
+  align-self: center;
+}
+.tally a {
   color: inherit;
   text-decoration: none;
   transition: color .3s;
+  border-left: 1px solid var(--line);
 }
 .tally a:hover {
   color: var(--blue);
-}
-.tally a + a {
-  border-left: 1px solid var(--line);
 }
 .tally b {
   font-size: 27px;
@@ -222,6 +247,653 @@ p,
   color: var(--ink);
   margin: 0 3px;
   letter-spacing: 0;
+}
+.theatre {
+  padding: var(--sec) 0;
+}
+.t-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.t-head .n {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.t-head .n small {
+  font-size: 17.5px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.find {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.find .dj-search {
+  width: 340px;
+  max-width: 100%;
+  font: inherit;
+  font-size: 17px;
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--pill);
+  color: #000;
+  background: #fff;
+}
+.find output {
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.stagegrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.curtain {
+  position: relative;
+  padding: 24px 14px 48px;
+  min-height: 100%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--s0) 0 10px,
+      var(--s1) 10px 20px,
+      var(--s2) 20px 25px,
+      var(--s1) 25px 33px,
+      var(--s0) 33px 42px);
+}
+.curtain.L {
+  border-right: 1px solid var(--line);
+}
+.curtain.R {
+  border-left: 1px solid var(--line);
+}
+.ctl {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 4px 2px 12px;
+}
+.ctl + .faces {
+  margin-bottom: 26px;
+}
+.faces {
+  display: grid;
+  gap: 16px 12px;
+}
+.faces.feat {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.faces.rest {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.face {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  position: relative;
+  border-radius: var(--r-s);
+  -webkit-tap-highlight-color: transparent;
+}
+.face .fp {
+  display: block;
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--s2);
+  color: var(--navy);
+  border-radius: var(--r-s);
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line2);
+  transition: box-shadow .3s;
+}
+.ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--s2);
+  color: var(--navy);
+}
+.ph svg {
+  width: 44%;
+  height: auto;
+  opacity: .45;
+}
+.ph img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+.face .fp .ph {
+  position: absolute;
+  inset: 0;
+}
+.face .fp .ph svg {
+  width: 62%;
+}
+.face .fp:before,
+.face .fp:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16%;
+  z-index: 1;
+  transition: transform .35s ease;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--s0) 0 4px,
+      var(--s1) 4px 7px,
+      var(--line2) 7px 8px);
+}
+.face .fp:before {
+  left: 0;
+}
+.face .fp:after {
+  right: 0;
+}
+.face .fn {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--cap);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 5px 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  letter-spacing: -.02em;
+}
+.face .fs {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.face .fr {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 1px 9px;
+  border-radius: var(--pill);
+  white-space: nowrap;
+  background: var(--chip);
+  color: #fff;
+  border: 1px solid var(--chip);
+}
+.face .fr.rel {
+  background: #fff;
+  color: var(--chip);
+}
+.faces.rest .fn {
+  font-size: 12.5px;
+  padding: 3px 1px;
+}
+.face:hover .fp:before,
+.face:focus-visible .fp:before,
+.face.on .fp:before {
+  transform: translateX(-101%);
+}
+.face:hover .fp:after,
+.face:focus-visible .fp:after,
+.face.on .fp:after {
+  transform: translateX(101%);
+}
+.face:hover .fp,
+.face:focus-visible .fp {
+  box-shadow: var(--sh2), 0 0 0 1px var(--line2);
+}
+.face.on .fp {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.face.hit .fp {
+  box-shadow: 0 0 0 3px #000;
+}
+.stage {
+  --ink:#FBFBFB;
+  --body:#FBFBFB;
+  --sub:#CCD3DB;
+  --muted:#B4BFCB;
+  --line:#3E5B80;
+  --line2:#2F4F76;
+  --blue:#8CAFD4;
+  --m-ink:#FBFBFB;
+  --m-body:#FBFBFB;
+  --m-muted:#B4BFCB;
+  --m-line:#3E5B80;
+  --m-slot:#0C3765;
+  --m-accent:#8CAFD4;
+  position: sticky;
+  top: calc(var(--hdh) + 8px);
+  height: calc(100vh - var(--hdh) - 16px);
+  height: calc(100dvh - var(--hdh) - 16px);
+  overflow: hidden;
+  background: var(--navy);
+  color: #FBFBFB;
+}
+.valance {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  height: 25px;
+  filter: drop-shadow(0 2.9px 5.8px rgba(0, 0, 0, .25));
+  background:
+    radial-gradient(
+      circle at 20px -8px,
+      #0C3765 20px,
+      transparent 21px) 0 3px/40px 22px repeat-x,
+    linear-gradient(#0C3765, #0C3765) 0 3px/100% 6px no-repeat,
+    var(--grad) 0 0/100% 3px no-repeat;
+}
+.drape {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform .7s cubic-bezier(.6, .05, .3, 1);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, .22) 0,
+      rgba(251, 251, 251, 0) 6px,
+      rgba(251, 251, 251, .09) 12px,
+      rgba(251, 251, 251, 0) 18px,
+      rgba(0, 0, 0, .22) 24px),
+    #0C3765;
+}
+.drape.l {
+  left: 0;
+  transform: translateX(-78%);
+  box-shadow: inset -1px 0 0 rgba(251, 251, 251, .22), var(--sh2);
+}
+.drape.r {
+  right: 0;
+  transform: translateX(78%);
+  box-shadow: inset 1px 0 0 rgba(251, 251, 251, .22), var(--sh2);
+}
+.stage.open .drape.l {
+  transform: translateX(-100%);
+}
+.stage.open .drape.r {
+  transform: translateX(100%);
+}
+.stage.blink .drape.l {
+  transform: translateX(-62%);
+  transition-duration: .18s;
+}
+.stage.blink .drape.r {
+  transform: translateX(62%);
+  transition-duration: .18s;
+}
+.stage-scroll {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 52px 39px 40px;
+}
+.stage-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.stage-scroll::-webkit-scrollbar-track {
+  background: #0C3765;
+}
+.stage-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(#72BE59, #009E9A);
+  border-radius: 10px;
+}
+.stage-in {
+  outline: none;
+  animation: rise .45s ease-out both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.intro {
+  text-align: center;
+  max-width: min(30em, 74%);
+  margin: 12vh auto 0;
+}
+.intro h3 {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 12px 0 0;
+}
+.intro .k {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 32px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.intro .k span {
+  white-space: nowrap;
+}
+.intro .k b {
+  display: block;
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.sm-head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.sm-head .smph {
+  flex: 0 0 96px;
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: var(--r-s);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.sm-head .smph .ph {
+  position: absolute;
+  inset: 0;
+  background: #0C3765;
+  color: #B4BFCB;
+}
+.sm-head .smph .ph svg {
+  width: 62%;
+}
+.sm-head > div:last-child {
+  min-width: 0;
+}
+.sm-head .pt,
+.sm-head .ds {
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.sm-head h3 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin: 4px 0 2px;
+}
+.sm-sub {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 32px 0 4px;
+}
+.sm-back {
+  margin-top: 28px;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--navy);
+  background: #FBFBFB;
+  border: 0;
+  border-radius: 60px;
+  padding: 10px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sm-back:hover {
+  background: var(--blue);
+}
+.stage :focus-visible,
+.stage-scroll:focus-visible {
+  outline: 2px solid #FBFBFB;
+  outline-offset: 2px;
+}
+.pair {
+  display: grid;
+  gap: 26px;
+}
+.pi {
+  display: block;
+  border-left: 3px solid var(--blue);
+  padding: 2px 0 2px 16px;
+  min-width: 0;
+}
+.pl {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--blue);
+}
+.pl b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pl .pd {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 400;
+  color: var(--muted);
+}
+.pq {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -.04em;
+  color: var(--ink);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.ps {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.ps a,
+.fb .s a {
+  color: var(--blue);
+  font-weight: 700;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+}
+.ps .dj-badge {
+  font-size: 12px;
+  padding: 0 9px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--sub);
+}
+.pi.none {
+  border-left-style: dotted;
+  border-left-color: var(--muted);
+}
+.pi.none .pq,
+.pi.wait .pq {
+  color: var(--muted);
+  font-size: 17px;
+}
+.pi.wait {
+  border-left-color: #798DA3;
+}
+.pi.fbs {
+  border-left: 0;
+  padding-left: 0;
+}
+.fb {
+  display: block;
+  margin-top: 8px;
+  background: #0C3765;
+  border: 1px dashed #798DA3;
+  border-radius: var(--r-s);
+  overflow: hidden;
+}
+.fb .band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  background: #FBFBFB;
+  color: var(--navy);
+  padding: 7px 14px;
+}
+.fb .band b {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fb .band .nb {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #3E5B80;
+}
+.fb .tx {
+  display: block;
+  padding: 12px 14px 14px;
+}
+.fb .body {
+  display: block;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.fb .s {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.stage .dj-records {
+  display: grid;
+  gap: 0;
+}
+.stage .dj-entry {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 20px 0 0;
+  box-shadow: none;
+}
+.stage .dj-slot {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 20px;
+}
+.stage .dj-slot-ex,
+.stage .dj-slot-quote {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.stage .dj-fold-btn {
+  color: #FBFBFB;
+  background: transparent;
+  border-color: #798DA3;
+}
+.stage .dj-fold-btn:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: transparent;
+}
+.stage .dj-badge.press,
+.stage .dj-badge.wait {
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
+}
+.stage .dj-badge.ok {
+  background: transparent;
+  border: 1px solid var(--chip);
+  color: #FBFBFB;
+}
+.stage .dj-tag {
+  background: transparent;
+}
+.stage a,
+.stage .dj-full summary {
+  color: var(--blue);
+}
+.rest-toggle {
+  display: none;
+  justify-content: center;
+  padding: 18px 15px 0;
+}
+.rest-toggle button {
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+  background: #000;
+  border: 0;
+  border-radius: 60px;
+  padding: 16px 32px;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 .special {
   background: var(--s1);
@@ -291,9 +963,6 @@ p,
   background: var(--line);
   min-width: 24px;
 }
-.boards {
-  display: block;
-}
 .board {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
@@ -312,27 +981,6 @@ p,
   flex-direction: column;
   justify-content: center;
   background: #0C3765;
-}
-.ph {
-  position: relative;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: var(--s2);
-  color: var(--navy);
-}
-.ph svg {
-  width: 44%;
-  height: auto;
-  opacity: .45;
-}
-.ph img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 50%;
 }
 .bp .ph {
   width: 100%;
@@ -507,12 +1155,6 @@ html.rv .board.in {
   border-top: 0;
   padding: var(--sec) 0;
 }
-.dj-recsec .dj-recsub {
-  font-size: 17.5px;
-  color: var(--sub);
-  line-height: 1.5;
-  margin-top: 12px;
-}
 .dj-recsec h3 {
   font-size: 27px;
   font-weight: 700;
@@ -633,317 +1275,6 @@ html.rv .board.in {
   display: grid;
   gap: 8px;
 }
-.mem {
-  padding: var(--sec) 0;
-}
-.t-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.t-head .n {
-  font-size: 72px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-  letter-spacing: -.02em;
-  white-space: nowrap;
-}
-.t-head .n small {
-  font-size: 17.5px;
-  font-weight: 400;
-  color: var(--muted);
-  margin-left: 6px;
-}
-.legend {
-  display: flex;
-  gap: 8px 20px;
-  flex-wrap: wrap;
-  font-size: 14.5px;
-  color: var(--muted);
-  margin: 20px 0 0;
-}
-.legend span {
-  white-space: nowrap;
-}
-.legend .pl {
-  display: inline;
-  font: inherit;
-  color: inherit;
-}
-.legend .pl b {
-  color: var(--blue);
-}
-.bar {
-  position: sticky;
-  top: var(--hdh);
-  z-index: 30;
-  background: rgba(255, 255, 255, .97);
-  backdrop-filter: blur(6px);
-  padding: 14px 0;
-  margin: 20px 0 24px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.bar .dj-chips {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  flex: 1;
-  min-width: 0;
-  scrollbar-width: none;
-  gap: 8px;
-}
-.dj-chip {
-  opacity: 1;
-  font: inherit;
-  font-size: 15.5px;
-  font-weight: 400;
-  line-height: 1.4;
-  border-radius: var(--pill);
-  padding: 9px 18px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: #000;
-  white-space: nowrap;
-  transition: color .3s, background .3s;
-}
-.dj-chip:hover {
-  color: var(--blue);
-}
-.dj-chip.on,
-.dj-chip.on:hover {
-  background: #000;
-  color: #fff;
-  border-color: #000;
-}
-.bar .dj-search {
-  width: 300px;
-  max-width: 100%;
-  font: inherit;
-  font-size: 16px;
-  padding: 10px 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--pill);
-  color: #000;
-  background: #fff;
-}
-#members .dj-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
-}
-.pc {
-  display: block;
-  background: #fff;
-  border: 1px solid var(--line2);
-  border-radius: var(--r);
-  overflow: hidden;
-  position: relative;
-  text-align: left;
-  transition: box-shadow .3s;
-  animation: fade .4s both;
-}
-.pc:hover {
-  box-shadow: var(--sh2);
-}
-.pc .top {
-  display: none;
-}
-.pc .hdr {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 14px;
-  align-items: start;
-  padding: 18px 18px 0;
-}
-.pc .hdr .ph {
-  aspect-ratio: 3/4;
-  width: 88px;
-  border-radius: var(--r-s);
-}
-.pc .hdr .ph svg {
-  width: 70%;
-}
-.pc h3.nm {
-  display: block;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: -.04em;
-  color: var(--ink);
-  margin: 4px 0 0;
-}
-.pc .pt {
-  display: block;
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-top: 3px;
-  overflow-wrap: anywhere;
-}
-.pc .hdr > div,
-.pc .tx,
-.pi {
-  min-width: 0;
-}
-.pc .tx {
-  display: block;
-  padding: 0 18px 18px;
-}
-.pair {
-  display: grid;
-  gap: 12px;
-  margin-top: 16px;
-}
-.pi {
-  display: block;
-  border-left: 3px solid var(--blue);
-  padding: 2px 0 2px 12px;
-}
-.pl {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--blue);
-}
-.pl b {
-  font-weight: 700;
-  white-space: nowrap;
-}
-.pl .pd {
-  display: inline-block;
-  white-space: nowrap;
-  font-weight: 400;
-  color: var(--muted);
-}
-.pq {
-  display: block;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink);
-  margin-top: 3px;
-  overflow-wrap: anywhere;
-}
-.ps {
-  display: block;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--muted);
-  margin-top: 3px;
-  overflow-wrap: anywhere;
-}
-.ps a,
-.fb .s a {
-  color: var(--blue);
-  font-weight: 700;
-  white-space: nowrap;
-  text-underline-offset: 2px;
-}
-.ps .dj-badge {
-  font-size: 11.5px;
-  padding: 0 8px;
-}
-.pi.none {
-  border-left-style: dotted;
-  border-left-color: var(--muted);
-}
-.pi.none .pq,
-.pi.wait .pq {
-  color: var(--muted);
-}
-.pi.wait {
-  border-left-color: #B9C2CC;
-}
-.pi.fbs {
-  border-left: 0;
-  padding-left: 0;
-}
-.fb {
-  display: block;
-  margin-top: 6px;
-  background: var(--s0);
-  border: 1px dashed #8A96A3;
-  border-radius: var(--r-s);
-  overflow: hidden;
-}
-.fb .band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2px 8px;
-  background: var(--navy);
-  color: #fff;
-  padding: 7px 12px;
-}
-.fb .band b {
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.fb .band .nb {
-  font-size: 11.5px;
-  white-space: nowrap;
-  color: #CCD3DB;
-}
-.fb .tx {
-  display: block;
-  padding: 10px 12px 12px;
-}
-.fb .body {
-  display: block;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-.fb .s {
-  display: block;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-  margin-top: 8px;
-  overflow-wrap: anywhere;
-}
-.more {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin-top: 32px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.more button {
-  font: inherit;
-  font-size: 17px;
-  font-weight: 500;
-  color: #fff;
-  background: #000;
-  border: 0;
-  border-radius: 60px;
-  padding: 16px 32px;
-  min-height: 44px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.more[hidden] {
-  display: none;
-}
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 .ft {
   background: var(--s0);
   border-top: 1px solid var(--line);
@@ -983,8 +1314,11 @@ html.rv .board.in {
     font-size: 16px;
     padding: 24px 10px;
   }
-  #members .dj-grid {
+  .faces.rest {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .faces.feat {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 1023px) {
@@ -994,8 +1328,11 @@ html.rv .board.in {
   .board {
     grid-template-columns: 1fr;
   }
-  #members .dj-grid {
+  .faces.rest {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stage-scroll {
+    padding: 44px 22px 32px;
   }
 }
 @media (max-width: 767px) {
@@ -1019,21 +1356,19 @@ html.rv .board.in {
   .label {
     font-size: 13px;
   }
+  .chip {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
   .h2 {
     font-size: 26px;
-  }
-  .sub {
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--sub);
-    margin-top: 10px;
   }
   .hero {
     padding: 40px 0 44px;
   }
   .hero h1 {
     font-size: 40px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .hero .gbar {
     width: 80px;
@@ -1042,6 +1377,9 @@ html.rv .board.in {
   .hero .desc {
     font-size: 16px;
     line-height: 1.55;
+  }
+  .hero .rg {
+    font-size: 14px;
   }
   .hero .dj-disc {
     font-size: 13px;
@@ -1052,15 +1390,188 @@ html.rv .board.in {
     margin-top: 24px;
     font-size: 14px;
   }
+  .tally .tt,
   .tally a {
     padding: 12px 20px;
   }
-  .tally a + a {
+  .tally a {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
   .tally b {
     font-size: 20px;
+  }
+  .t-head {
+    margin-bottom: 18px;
+  }
+  .t-head .n {
+    font-size: 40px;
+  }
+  .t-head .n small {
+    font-size: 14px;
+  }
+  .find {
+    margin-bottom: 18px;
+  }
+  .find .dj-search {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+  .find output {
+    font-size: 13px;
+  }
+  .stagegrid {
+    grid-template-columns: 62px minmax(0, 1fr) 62px;
+  }
+  .curtain {
+    padding: 14px 5px 36px;
+  }
+  .ctl {
+    font-size: 0;
+    height: 1px;
+    margin: 2px 4px 10px;
+    background: var(--line);
+  }
+  .faces.feat,
+  .faces.rest {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .face {
+    overflow: hidden;
+  }
+  .face .fp {
+    border-radius: 8px;
+  }
+  .face .fn,
+  .faces.rest .fn {
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 2px 0;
+    letter-spacing: -.05em;
+  }
+  .face .fs {
+    font-size: 10.5px;
+    letter-spacing: -.04em;
+    margin-top: 3px;
+  }
+  .face .fr {
+    font-size: 10px;
+    padding: 0 5px;
+    margin-top: 4px;
+    letter-spacing: -.04em;
+  }
+  .stagegrid:not(.all) .faces.rest {
+    display: none;
+  }
+  .theatre .rest-toggle {
+    display: flex;
+  }
+  .rest-toggle button {
+    font-size: 14px;
+    padding: 12px 24px;
+  }
+  .stage-scroll {
+    padding: 36px 12px 28px;
+  }
+  .valance {
+    height: 19px;
+    background-size:
+      30px 16px,
+      100% 4px,
+      100% 3px;
+  }
+  .intro {
+    margin-top: 6vh;
+    max-width: none;
+    padding: 0 6px;
+  }
+  .drape.l {
+    transform: translateX(-90%);
+  }
+  .drape.r {
+    transform: translateX(90%);
+  }
+  .intro h3 {
+    font-size: 18px;
+  }
+  .intro .k {
+    gap: 14px;
+    font-size: 12px;
+    margin-top: 22px;
+  }
+  .intro .k b {
+    font-size: 22px;
+  }
+  .sm-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .sm-head .smph {
+    flex: 0 0 auto;
+    width: 64px;
+  }
+  .sm-head h3 {
+    font-size: 19px;
+  }
+  .sm-head .pt,
+  .sm-head .ds {
+    font-size: 12.5px;
+  }
+  .pair {
+    gap: 20px;
+  }
+  .pi {
+    padding-left: 10px;
+  }
+  .pl {
+    font-size: 12.5px;
+  }
+  .pq {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .pi.none .pq,
+  .pi.wait .pq {
+    font-size: 14px;
+  }
+  .ps {
+    font-size: 11.5px;
+  }
+  .fb .band {
+    padding: 6px 10px;
+  }
+  .fb .band b {
+    font-size: 12.5px;
+  }
+  .fb .band .nb {
+    font-size: 11px;
+  }
+  .fb .tx {
+    padding: 10px 10px 12px;
+  }
+  .fb .body {
+    font-size: 14px;
+  }
+  .fb .s {
+    font-size: 11.5px;
+  }
+  .sm-sub {
+    font-size: 13px;
+    margin-top: 24px;
+  }
+  .stage .dj-slot-ex,
+  .stage .dj-slot-quote {
+    font-size: 15.5px;
+  }
+  .stage .dj-slot-meta {
+    grid-template-columns: 1fr;
+  }
+  .sm-back {
+    font-size: 14px;
+    padding: 10px 18px;
   }
   .jump {
     gap: 8px;
@@ -1125,10 +1636,6 @@ html.rv .board.in {
     font-size: 13px;
     padding: 5px 13px;
   }
-  .dj-recsec .dj-recsub {
-    font-size: 14px;
-    line-height: 1.5;
-  }
   .dj-recsec h3 {
     font-size: 19px;
     margin-top: 44px;
@@ -1166,54 +1673,6 @@ html.rv .board.in {
     padding: 16px 20px;
     font-size: 13px;
   }
-  .t-head .n {
-    font-size: 40px;
-  }
-  .t-head .n small {
-    font-size: 14px;
-  }
-  .legend {
-    font-size: 12.5px;
-    gap: 4px 14px;
-  }
-  .bar {
-    flex-wrap: wrap;
-    padding: 10px 0;
-    margin: 16px 0 18px;
-  }
-  .bar .dj-search {
-    width: 100%;
-    font-size: 14px;
-    padding: 9px 16px;
-  }
-  .dj-chip {
-    font-size: 13.5px;
-    padding: 7px 13px;
-  }
-  #members .dj-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .pc .hdr {
-    padding: 16px 16px 0;
-    grid-template-columns: 80px 1fr;
-  }
-  .pc .hdr .ph {
-    width: 80px;
-  }
-  .pc .tx {
-    padding: 0 16px 16px;
-  }
-  .pc h3.nm {
-    font-size: 18px;
-  }
-  .pc .pt {
-    font-size: 12.5px;
-  }
-  .more button {
-    font-size: 14px;
-    padding: 12px 24px;
-  }
   .ft {
     padding: 44px 0 72px;
     font-size: 13px;
@@ -1228,16 +1687,19 @@ html.rv .board.in {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pc,
+  .stage-in,
   .v4 .dj-panel {
     animation: none;
   }
+  .drape,
+  .face .fp,
+  .face .fp:before,
+  .face .fp:after,
   .prog,
   .jump a,
   .hd a,
   .tally a,
-  .dj-chip,
-  .pc {
+  .dj-fold-btn {
     transition: none;
   }
 }
@@ -1248,18 +1710,39 @@ html.rv .board.in {
   <p class="topband"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
   <div class="wrap">
     <a class="nm" href="#top" aria-label="민주대장경 처음으로">민주대장경</a>
-    <nav aria-label="주 메뉴"><a href="#special">특별전시</a><a href="#records">발언 기록</a><a href="#members">공동발의자</a></nav>
+    <nav aria-label="주 메뉴"><a href="#theatre">공동발의자 무대</a><a href="#special">대통령 특별전시</a><a href="#records">발언 기록</a></nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero"><div class="wrap">
-    <p class="label"><span class="nw">공개 발언 기록 전시 ·</span> <span class="nw"><span data-range>2024.01 ~ 2026.12</span></span></p>
+    <p><span class="chip">공개 발언 기록관</span></p>
     <h1>민주대장경</h1>
     <span class="gbar" aria-hidden="true"></span>
     <p class="desc">‘고유 권한’을 둘러싼 공인의 발언을 원문 그대로, 날짜순으로 새겨 <span class="nw">보관합니다.</span></p>
-    <nav class="tally" aria-label="전시 구성"><a href="#special">대통령 특별전시 <b data-pcount>10</b>장</a><a href="#records">발언 기록 <b data-records-count></b>건</a><a href="#members">공동발의자 <b data-mtotal>180</b>명</a></nav>
+    <p class="rg"><span class="nw">공개 발언 기록 전시 ·</span> <span class="nw" data-range>2024.01 ~ 2026.12</span></p>
+    <p class="dj-disc"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
+    <nav class="tally" aria-label="수록 현황"><span class="tt">수록 현황</span><a href="#theatre">공동발의자 <b data-mtotal>180</b>명</a><a href="#special">대통령 특별전시 <b data-pcount>10</b>장</a><a href="#records">발언 기록 <b data-records-count></b>건</a></nav>
   </div></section>
+
+  <section class="theatre" id="theatre" aria-labelledby="theatre-h">
+    <div class="wrap">
+      <div class="t-head"><div><p class="label">공동발의자 무대</p><h2 class="h2" id="theatre-h">막을 이룬 공동발의자</h2></div>
+        <p class="n"><span class="nw"><span data-mtotal>180</span><small>명</small></span></p></div>
+      <div class="find"><input class="dj-search" data-find type="search" placeholder="이름·지역구로 찾기" aria-label="공동발의자 이름·지역구로 찾기"><output data-found aria-live="polite"></output></div>
+    </div>
+    <div class="stagegrid" id="theatre-grid">
+      <div class="curtain L" data-curtain="L" role="group" aria-label="왼쪽 막 · 공동발의자"></div>
+      <div class="stage" data-stage>
+        <div class="valance" aria-hidden="true"></div>
+        <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
+        <div class="stage-scroll" data-stage-scroll><div class="stage-in" data-stage-in tabindex="-1"></div></div>
+      </div>
+      <div class="curtain R" data-curtain="R" role="group" aria-label="오른쪽 막 · 공동발의자"></div>
+    </div>
+    <div class="rest-toggle"><button type="button" data-rest-toggle aria-expanded="false" aria-controls="theatre-grid">명단 전체보기</button></div>
+    <p class="vh" data-stage-live aria-live="polite"></p>
+  </section>
 
   <section class="special" id="special" aria-labelledby="special-h"><div class="wrap">
     <p class="label">특별전시</p>
@@ -1276,17 +1759,6 @@ html.rv .board.in {
     <h3 id="related">관련 기록 · 탄핵 외 발언과 관련 사건</h3>
     <div class="dj-records" data-related></div>
   </div></section>
-
-  <section class="mem" id="members"><div class="wrap">
-    <div class="t-head">
-      <div><p class="label">공동발의자</p><h2 class="h2">탄핵소추안 공동발의자</h2></div>
-      <p class="n"><span class="nw"><span data-mcount>180</span><small>명</small></span></p>
-    </div>
-    <p class="legend"><span class="pl"><b>그때</b> <span class="pd">— 2024.12~2025.04 윤석열 탄핵 국면</span></span><span class="pl"><b>지금</b> <span class="pd">— 2026.11~12 대법원장 탄핵소추</span></span></p>
-    <div class="bar"><div class="dj-chips" data-mchips role="group" aria-label="소속 정당별 보기"></div><input class="dj-search" data-msearch type="search" placeholder="이름·지역구 검색" aria-label="공동발의자 이름·지역구 검색"></div>
-    <div class="dj-grid" data-mgrid></div>
-    <div class="more" data-more hidden><button type="button" data-more-btn>더 보기</button><span data-more-n aria-live="polite"></span></div>
-  </div></section>
 </main>
 <footer class="ft" id="about"><div class="wrap">
   <p class="dj-credit"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
@@ -1298,9 +1770,10 @@ html.rv .board.in {
 <script src="../assets/exhibit.js"></script>
 <script>const R6 = window.DJ_R6 || { members: {}, president: [] };
 const DJ_PHOTOS = window.DJ_PHOTOS || {};
-const esc = DJ.esc, ymd = DJ.ymd;
+const esc = DJ.esc, ymd = DJ.ymd, $ = (s) => document.querySelector(s);
 const ROOTP = ((document.querySelector('script[src$="r6_data.js"]') || {}).getAttribute?.("src") || "").replace(/assets\/r6_data\.js$/, "");
 const pad3 = (n) => String(n).padStart(3, "0"), pn = (i) => String(i + 1).padStart(2, "0");
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
 Object.entries(R6.members).forEach(([o, m]) => {
   if (m.photo && !DJ_PHOTOS["m" + pad3(o)]) DJ_PHOTOS["m" + pad3(o)] = { file: m.photo.src, cap: m.photo.cap, kind: m.photo.kind };
 });
@@ -1324,71 +1797,182 @@ function photoSlot(id, alt) {
   return `<span class="ph">${SIL}${img}</span>`;
 }
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : "";
-const PAIR = [["그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["지금", "2026.11~12 대법원장 탄핵소추"]].map(([a, b]) => `<b>${a}</b> <span class="pd">— ${b}</span>`);
+const PAIR = [["①", "그때", "2024.12~2025.04 윤석열 탄핵 국면"], ["②", "지금", "2026.11~12 대법원장 탄핵소추"]].map(([n, a, b]) => `${n} <b>${a}</b> <span class="pd">— ${b}</span>`);
+const isOwn = (x) => !!(x && x.st === "own" && x.t && x.u);
 function side(x, l) {
   x = x || { st: "pending" };
-  if (x.st === "own" && x.t && x.u) return `<div class="pi" data-st="own"><p class="pl">${l}</p><p class="pq">${nw2("“" + x.t + "”")}</p><p class="ps">${x.press ? `<span class="dj-badge press">기사 확인</span> ` : ""}<span class="nw">${esc(ymd(x.d))}</span> · ${esc(x.src || "")} · ${link(x.u, x.press ? "기사 원문 ↗" : "원문 ↗")}</p></div>`;
+  if (isOwn(x)) return `<div class="pi" data-st="own"><p class="pl">${l}</p><p class="pq">${nw2("“" + x.t + "”")}</p><p class="ps">${x.press ? `<span class="dj-badge press">기사 확인</span> ` : ""}<span class="nw">${esc(ymd(x.d))}</span> · ${esc(x.src || "")} · ${link(x.u, x.press ? "기사 원문 ↗" : "원문 ↗")}</p></div>`;
   if (x.st === "party" && x.t && x.u) return `<div class="pi fbs" data-st="party"><p class="pl">${l}</p><div class="fb"><p class="band"><b>당 공식 입장</b><span class="nb">의원 본인 발언 아님</span></p><div class="tx"><p class="body">${nw2(x.t)}</p><p class="s">출처: ${esc(x.who || "")} · <span class="nw">${esc(ymd(x.d))}</span> · ${link(x.u, "원문 ↗")}</p></div></div></div>`;
   if (x.st === "none") return `<div class="pi none" data-st="none"><p class="pl">${l}</p><p class="pq">본인 발언 기록 없음</p>${x.role ? `<p class="ps">당시: ${esc(x.role)}</p>` : ""}</div>`;
   return `<div class="pi wait" data-st="pending"><p class="pl">${l}</p><p class="pq">자료 확인 중</p></div>`;
 }
-function memberCard(c) {
-  const r = c.r || { s: [] };
-  return `<article class="pc" data-id="${esc(c.id)}"><span class="top"></span><div class="hdr"><div>${photoSlot(c.id, `${c.name} 의원 사진`)}</div>
-    <div><h3 class="nm">${esc(c.name)}</h3><p class="pt">${esc(c.party)}</p>${c.district ? `<p class="pt dt">${esc(c.district)}</p>` : ""}</div></div>
-    <div class="tx"><div class="pair">${PAIR.map((l, k) => side(r.s[k], l)).join("")}</div></div></article>`;
-}
-function members(data) {
-  const grid = document.querySelector("[data-mgrid]"), chipsEl = document.querySelector("[data-mchips]"), search = document.querySelector("[data-msearch]");
-  const more = document.querySelector("[data-more]"), moreBtn = document.querySelector("[data-more-btn]"), moreN = document.querySelector("[data-more-n]");
-  const all = data.cosponsors.map((m) => ({ id: m.id, name: m.name, party: m.party, district: m.district || "", r: R6.members[String(parseInt(m.id.slice(1), 10))] }));
-  document.querySelectorAll("[data-mtotal]").forEach((el) => el.textContent = all.length);
-  const own = (c) => !!(c.r && c.r.s.some((x) => x && x.st === "own"));
-  const chips = [["all", "전체 " + all.length]].concat(data.parties.map(([p, n]) => [p, p + " " + n]), [["own", "본인 발언 있음 " + all.filter(own).length]]);
-  chipsEl.innerHTML = chips.map(([k, l], i) => `<button type="button" class="dj-chip${i ? "" : " on"}" data-f="${esc(k)}" aria-pressed="${i ? "false" : "true"}">${esc(l)}</button>`).join("");
-  const STEP = () => matchMedia("(max-width:767px)").matches ? 24 : 48;
-  let f = "all", list = all, shown = 0;
-  const paintMore = () => {
-    more.hidden = shown >= list.length;
-    moreN.textContent = `${shown} / ${list.length}명`;
-    moreBtn.textContent = `더 보기 (${Math.min(STEP(), list.length - shown)}명)`;
-  };
-  const add = (n) => {
-    const next = list.slice(shown, shown + n);
-    grid.insertAdjacentHTML("beforeend", next.map(memberCard).join(""));
-    shown += next.length;
-    paintMore();
-  };
-  const draw = () => {
-    const t = search.value.trim();
-    list = all.filter((c) => (f === "all" || (f === "own" ? own(c) : c.party === f)) && (!t || c.name.includes(t) || c.district.includes(t)));
-    grid.innerHTML = list.length ? "" : '<p class="dj-empty">조건에 맞는 공동발의자가 없습니다.</p>';
-    shown = 0;
-    add(STEP());
-    document.querySelectorAll("[data-mcount]").forEach((el) => el.textContent = list.length);
-  };
-  chipsEl.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-f]");
-    if (!b) return;
-    f = b.dataset.f;
-    chipsEl.querySelectorAll("[data-f]").forEach((x) => {
-      const on = x === b;
-      x.classList.toggle("on", on);
-      x.setAttribute("aria-pressed", on);
-    });
-    draw();
+function theatre(data) {
+  const all = data.cosponsors.map((m) => ({
+    id: m.id,
+    name: m.name,
+    plain: m.plainName || m.name,
+    party: m.party,
+    district: m.district || "",
+    r: R6.members[String(parseInt(m.id.slice(1), 10))]
+  }));
+  const byId = {};
+  all.forEach((c) => byId[c.id] = c);
+  const rel = {};
+  data.statements.forEach((s) => {
+    if (s.member_id && s.box !== "main") (rel[s.member_id] = rel[s.member_id] || []).push(s);
   });
-  search.addEventListener("input", draw);
-  moreBtn.addEventListener("click", () => {
-    const first = shown;
-    add(STEP());
-    const a = grid.children[first];
-    if (a) {
-      a.tabIndex = -1;
-      a.focus({ preventScroll: true });
+  const ownN = (c) => c.r ? c.r.s.filter(isOwn).length : 0, relN = (c) => (rel[c.id] || []).length;
+  const dup = {};
+  all.forEach((c) => dup[c.plain] = (dup[c.plain] || 0) + 1);
+  const sub = (c) => dup[c.plain] < 2 ? "" : c.district;
+  const ko = (a, b) => a.plain.localeCompare(b.plain, "ko") || a.id.localeCompare(b.id);
+  const featured = all.filter((c) => ownN(c) === 2).sort(ko), rest = all.filter((c) => ownN(c) < 2).sort(ko);
+  const half = Math.ceil(rest.length / 2);
+  const sides = { L: { feat: featured.filter((_, i) => i % 2 === 0), rest: rest.slice(0, half) }, R: { feat: featured.filter((_, i) => i % 2 === 1), rest: rest.slice(half) } };
+  const label = (c) => ownN(c) ? `기록 ${ownN(c)}건` : relN(c) ? `관련 ${relN(c)}건` : "";
+  const pill = (c) => ownN(c) ? `<span class="fr">기록 ${ownN(c)}건</span>` : relN(c) ? `<span class="fr rel">관련 ${relN(c)}건</span>` : "";
+  const faceHTML = (c, feat) => `<button type="button" class="face pc${feat ? " feat" : ""}" data-id="${esc(c.id)}" aria-pressed="false" aria-label="${esc(c.name)} · ${esc(c.party)}${c.district ? " · " + esc(c.district) : ""}${label(c) ? " · " + label(c) : ""}">
+    <span class="fp">${photoSlot(c.id, "")}<span class="fn">${esc(c.plain)}</span></span>${sub(c) ? `<span class="fs">${esc(sub(c))}</span>` : ""}${pill(c)}</button>`;
+  const span = (a) => a.length ? a[0].plain.charAt(0) + " – " + a[a.length - 1].plain.charAt(0) : "";
+  ["L", "R"].forEach((k) => {
+    const c = sides[k];
+    document.querySelector(`[data-curtain="${k}"]`).innerHTML = (c.feat.length ? `<p class="ctl">앞줄 · 그때·지금 본인 발언</p><div class="faces feat">${c.feat.map((m) => faceHTML(m, true)).join("")}</div>` : "") + `<p class="ctl">${esc(span(c.rest))} · 가나다순</p><div class="faces rest">${c.rest.map((m) => faceHTML(m, false)).join("")}</div>`;
+  });
+  document.querySelectorAll("[data-mtotal]").forEach((el) => el.textContent = all.length);
+  const withOwn = all.filter((c) => ownN(c) > 0).length;
+  const stage = $("[data-stage]"), inn = $("[data-stage-in]"), scr = $("[data-stage-scroll]");
+  inn.innerHTML = `<div class="intro"><p class="label">공동발의자 무대</p><h3>대법원장 탄핵소추안 <span class="nw">공동발의자</span></h3>
+    <div class="k"><span><b>${all.length}</b>전체</span><span><b>${withOwn}</b>본인 발언</span><span><b>${all.length - withOwn}</b>본인 발언 없음</span></div></div>`;
+  const memberStage = (c) => {
+    const r = c.r || { s: [] }, rs = rel[c.id] || [];
+    return `<header class="sm-head"><div class="smph">${photoSlot(c.id, `${c.name} 의원 사진`)}</div>
+      <div><p class="pt">${esc(c.party)} · 공동발의자</p><h3>${esc(c.name)}</h3>${c.district ? `<p class="ds">${esc(c.district)}</p>` : ""}</div></header>
+      <div class="pair">${PAIR.map((l, k) => side(r.s[k], l)).join("")}</div>
+      ${rs.length ? `<h4 class="sm-sub">관련 기록</h4><div class="dj-records">${rs.map((s) => DJ.recordHTML(s)).join("")}</div>` : ""}
+      <button type="button" class="sm-back" data-back="${esc(c.id)}">막으로 돌아가기</button>`;
+  };
+  let cur = null, timer = null, pinned = null;
+  const show = (id, viaKey) => {
+    const c = byId[id];
+    if (!c) return;
+    if (cur !== id) {
+      cur = id;
+      document.querySelectorAll(".face.on").forEach((f) => {
+        f.classList.remove("on");
+        f.setAttribute("aria-pressed", "false");
+      });
+      document.querySelectorAll(`.face[data-id="${id}"]`).forEach((f) => {
+        f.classList.add("on");
+        f.setAttribute("aria-pressed", "true");
+      });
+      const swap = () => {
+        inn.innerHTML = memberStage(c);
+        inn.style.animation = "none";
+        void inn.offsetWidth;
+        inn.style.animation = "";
+        scr.scrollTop = 0;
+        stage.classList.add("open");
+      };
+      if (RM.matches || !stage.classList.contains("open")) swap();
+      else {
+        stage.classList.add("blink");
+        setTimeout(() => {
+          stage.classList.remove("blink");
+          swap();
+        }, 180);
+      }
+    }
+    if (viaKey) inn.focus({ preventScroll: true });
+  };
+  const live = $("[data-stage-live]");
+  const announce = (id) => {
+    const c = byId[id];
+    if (!c) return;
+    live.textContent = "";
+    setTimeout(() => {
+      live.textContent = `${c.plain} 의원 · ${label(c) || "본인 발언 없음"}`;
+    }, 30);
+  };
+  const pin = (id, viaKey) => {
+    clearTimeout(timer);
+    pinned = id;
+    stage.classList.add("pinned");
+    show(id, viaKey);
+    announce(id);
+  };
+  document.querySelectorAll("[data-curtain]").forEach((cu) => {
+    cu.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse" || pinned) return;
+      const f = e.target.closest(".face");
+      if (!f) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => show(f.dataset.id), 120);
+    });
+    cu.addEventListener("pointerout", (e) => {
+      if (e.pointerType === "mouse") clearTimeout(timer);
+    });
+    cu.addEventListener("focusin", (e) => {
+      const f = e.target.closest(".face");
+      if (f && !pinned && f.matches(":focus-visible")) show(f.dataset.id);
+    });
+    cu.addEventListener("click", (e) => {
+      const f = e.target.closest(".face");
+      if (!f) return;
+      pin(f.dataset.id, e.detail === 0);
+      const r = stage.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdh")) || 0;
+      if (r.top > innerHeight * 0.6 || r.bottom < top + 40) stage.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
+    });
+  });
+  const unpin = () => {
+    pinned = null;
+    stage.classList.remove("pinned");
+  };
+  const grid = $("#theatre-grid"), tg = $("[data-rest-toggle]");
+  const setAll = (on) => {
+    grid.classList.toggle("all", on);
+    tg.setAttribute("aria-expanded", String(on));
+    tg.textContent = on ? "명단 접기" : `명단 전체보기 · ${rest.length}명`;
+  };
+  setAll(false);
+  tg.addEventListener("click", () => setAll(!grid.classList.contains("all")));
+  let modalAtEsc = false;
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") modalAtEsc = !!document.querySelector(".dj-modal:not([hidden])");
+  }, true);
+  inn.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-back]");
+    if (!b) return;
+    unpin();
+    const f = [...document.querySelectorAll(`.face[data-id="${b.dataset.back}"]`)].find((x) => x.offsetParent);
+    if (f) {
+      f.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" });
+      f.focus({ preventScroll: true });
     }
   });
-  draw();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pinned && !modalAtEsc) unpin();
+  });
+  const find = $("[data-find]"), found = $("[data-found]");
+  const hits = () => {
+    const t = find.value.trim();
+    return t ? all.filter((c) => c.name.includes(t) || c.district.includes(t)) : [];
+  };
+  find.addEventListener("input", () => {
+    const h = hits(), ids = new Set(h.map((c) => c.id));
+    document.querySelectorAll(".face").forEach((f) => f.classList.toggle("hit", ids.has(f.dataset.id)));
+    found.textContent = find.value.trim() ? h.length ? h.length + "명" : "찾는 공동발의자가 없습니다" : "";
+  });
+  find.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const h = hits();
+    if (!h.length) return;
+    const f = document.querySelector(`.face[data-id="${h[0].id}"]`);
+    if (!f.offsetParent) setAll(true);
+    f.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" });
+    pin(h[0].id);
+    f.focus({ preventScroll: true });
+  });
 }
 const BLK = { then: ["그때"], after: ["판결 뒤"], now: ["지금"] };
 function board(s, i, N) {
@@ -1426,7 +2010,7 @@ function boards() {
     im.complete ? fit() : im.addEventListener("load", fit, { once: true });
   });
   const els = [...box.querySelectorAll(".board")];
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  if (!RM.matches && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) {
         e.target.classList.add("in");
@@ -1467,8 +2051,10 @@ setHd();
 addEventListener("resize", setHd);
 if (document.fonts) document.fonts.ready.then(setHd);
 DJ.init({ modalClass: "v4", grid: document.createElement("div"), card: () => "" }).then((data) => {
-  members(data);
+  theatre(data);
   boards();
+  DJ.data = data;
+  document.documentElement.dataset.djReady = "1";
 });
 </script>
 </body>

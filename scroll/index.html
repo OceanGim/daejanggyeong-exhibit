@@ -1438,9 +1438,6 @@ html.rv .board.in {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  .face {
-    overflow: hidden;
-  }
   .face .fp {
     border-radius: 8px;
   }
@@ -1867,6 +1864,8 @@ function theatre(data) {
       });
       const swap = () => {
         inn.innerHTML = memberStage(c);
+        inn.querySelectorAll("[id]").forEach((e) => e.id = "st-" + e.id);
+        inn.querySelectorAll("[aria-controls]").forEach((e) => e.setAttribute("aria-controls", "st-" + e.getAttribute("aria-controls")));
         inn.style.animation = "none";
         void inn.offsetWidth;
         inn.style.animation = "";

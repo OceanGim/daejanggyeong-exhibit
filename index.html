@@ -10,6 +10,7 @@
 <title>민주대장경 · 경판 아카이브</title>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/fonts_A.css">
+<link rel="stylesheet" href="assets/ticket.css">
 <style>@font-face {
   font-family: "Yeon Sung";
   font-style: normal;
@@ -1133,7 +1134,7 @@ html.dj-static .car .blk {
 <body>
 <header class="hd"><div class="wrap">
   <a class="logo brush" href="#top" aria-label="민주대장경 처음으로">민주대장경</a>
-  <nav class="nav" aria-label="주 메뉴"><a href="#special">특별전시</a><a href="#members">탄핵의 주역들</a><a href="#records">발언 기록</a></nav>
+  <nav class="nav" aria-label="주 메뉴"><a href="#special">특별전시</a><a href="#members">탄핵의 주역들</a><a href="#records">발언 기록</a><a href="#ticket">입장권</a></nav>
 </div></header>
 
 <main id="top">
@@ -1180,6 +1181,23 @@ html.dj-static .car .blk {
     <h3 id="related">관련 기록 · 탄핵 외 발언과 관련 사건</h3>
     <div class="dj-records" data-related></div>
   </div></section>
+<section id="ticket" aria-labelledby="tk-h">
+  <div class="in">
+    <figure class="pv"><img data-tk-img alt="입장권 미리보기" width="1080" height="1350"></figure>
+    <div class="ct">
+      <h2 id="tk-h">입장권 발부</h2>
+      <label class="tg"><input type="checkbox" data-tk-on checked><span class="bx" aria-hidden="true"></span>이름 넣기</label>
+      <input class="tnm" type="text" data-tk-name maxlength="10" placeholder="이름 (10자까지)" aria-label="입장권에 넣을 이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+      <label class="tg tg2"><input type="checkbox" data-tk-mask checked><span class="bx" aria-hidden="true"></span>이름 가운데 글자 가리기</label>
+      <p class="note">이름은 이 기기에서만 입장권에 넣고, 어디에도 보내지 않습니다.</p>
+      <div class="fmt" role="group" aria-label="이미지 크기"><button type="button" data-tk-fmt="story" aria-pressed="false">스토리 9:16</button><button type="button" data-tk-fmt="feed" aria-pressed="true">피드 4:5</button></div>
+      <div class="bt"><button class="tk-pri" type="button" data-tk-save>입장권 저장</button><button class="tk-sec" type="button" data-tk-share>공유하기</button></div>
+      <p class="hint" data-tk-hint hidden>이미지를 길게 눌러 저장하세요.</p>
+      <button class="lnk" type="button" data-tk-copy>링크 복사</button>
+      <p class="sr" aria-live="polite" data-tk-live></p>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="ft" id="about"><div class="wrap">
   <section class="tip" data-tip aria-labelledby="tip-h" hidden><strong id="tip-h">제보</strong><p><a data-tip-a></a></p></section>
@@ -1437,5 +1455,6 @@ DJ.init({ modalClass: "v1", grid: document.createElement("div"), card: () => "" 
   carousel();
 });
 </script>
+<script src="assets/ticket.js"></script>
 </body>
 </html>

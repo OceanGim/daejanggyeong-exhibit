@@ -1,0 +1,301 @@
+@font-face {
+  font-family: "TK Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url(tk/tk-sans-400.woff) format("woff");
+}
+@font-face {
+  font-family: "TK Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url(tk/tk-sans-500.woff) format("woff");
+}
+@font-face {
+  font-family: "TK Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url(tk/tk-sans-700.woff) format("woff");
+}
+@font-face {
+  font-family: "TK Sans";
+  font-weight: 900;
+  font-display: swap;
+  src: url(tk/tk-sans-900.woff) format("woff");
+}
+@font-face {
+  font-family: "TK Name";
+  font-weight: 700;
+  font-display: swap;
+  src: url(tk/tk-name-700.woff) format("woff");
+}
+@font-face {
+  font-family: "TK Num";
+  font-weight: 700;
+  font-display: swap;
+  src: url(tk/tk-num-700.woff) format("woff");
+}
+#ticket {
+  background: #F2F8FF;
+  padding: 100px 59px;
+  color: #111;
+  scroll-margin-top: 80px;
+}
+#ticket * {
+  box-sizing: border-box;
+}
+#ticket .in {
+  max-width: 1322px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(0, 440px);
+  gap: 80px;
+  align-items: center;
+  justify-content: center;
+}
+#ticket .pv {
+  margin: 0;
+}
+#ticket .pv img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080/1350;
+  background: #F2F8FF;
+}
+#ticket .ct {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: "TK Sans", sans-serif;
+  letter-spacing: -.02em;
+  word-break: keep-all;
+}
+#ticket h2 {
+  font: 700 40px/1.2 "TK Sans", sans-serif;
+  letter-spacing: -.02em;
+  margin: 0 0 10px;
+  color: #111;
+}
+#ticket .tg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #111;
+  cursor: pointer;
+  position: relative;
+}
+#ticket .tg input {
+  position: absolute;
+  opacity: 0;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  cursor: pointer;
+}
+#ticket .bx {
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: #CCD6E0;
+  position: relative;
+  transition: background .2s;
+}
+#ticket .bx:after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+  transition: transform .2s;
+}
+#ticket .tg input:checked + .bx {
+  background: #004EA1;
+}
+#ticket .tg input:checked + .bx:after {
+  transform: translateX(18px);
+}
+#ticket .tg input:focus-visible + .bx {
+  outline: 2px solid #0F335A;
+  outline-offset: 2px;
+}
+#ticket .tg input:disabled + .bx {
+  opacity: .45;
+}
+#ticket .tnm {
+  width: 100%;
+  height: 52px;
+  padding: 0 18px;
+  font:
+    500 17px "TK Name",
+    "TK Sans",
+    sans-serif;
+  border-radius: 10px;
+  border: 1px solid #E6E6E6;
+  background: #fff;
+  color: #111;
+}
+#ticket .tnm:disabled {
+  background: #F5F7FA;
+  color: #999;
+}
+#ticket .note {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: #666;
+}
+#ticket .fmt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border: 1px solid #E6E6E6;
+  border-radius: 30px;
+  padding: 4px;
+  margin-top: 6px;
+}
+#ticket .fmt button {
+  height: 38px;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  font: 500 14px "TK Sans", sans-serif;
+  letter-spacing: -.02em;
+  color: #666;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#ticket .fmt button[aria-pressed=true] {
+  background: #0F335A;
+  color: #fff;
+}
+#ticket .bt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+#ticket .tk-pri,
+#ticket .tk-sec {
+  height: 56px;
+  border-radius: 30px;
+  font: 700 17px "TK Sans", sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0 8px;
+}
+#ticket .tk-pri {
+  border: 0;
+  background: #004EA1;
+  color: #fff;
+}
+#ticket .tk-sec {
+  background: #fff;
+  border: 1px solid #004EA1;
+  color: #004EA1;
+}
+#ticket .lnk {
+  align-self: center;
+  margin-top: 4px;
+  border: 0;
+  background: none;
+  padding: 6px 8px;
+  font: 500 15px "TK Sans", sans-serif;
+  letter-spacing: -.02em;
+  color: #0F335A;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#ticket .hint {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #004EA1;
+  text-align: center;
+}
+#ticket .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+#ticket button:focus-visible,
+#ticket .tnm:focus-visible {
+  outline: 2px solid #0F335A;
+  outline-offset: 2px;
+}
+@media (max-width: 1023px) {
+  #ticket {
+    padding: 72px 32px;
+  }
+  #ticket .in {
+    gap: 48px;
+  }
+}
+@media (max-width: 700px) {
+  #ticket {
+    padding: 40px 20px;
+    scroll-margin-top: 56px;
+  }
+  #ticket .in {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  #ticket .ct {
+    display: contents;
+  }
+  #ticket h2 {
+    order: 1;
+    font-size: 26px;
+    margin-bottom: 4px;
+  }
+  #ticket .pv {
+    order: 2;
+    margin: 6px 0 10px;
+  }
+  #ticket .tg {
+    order: 3;
+  }
+  #ticket .tnm {
+    order: 4;
+  }
+  #ticket .tg2 {
+    order: 5;
+  }
+  #ticket .note {
+    order: 6;
+  }
+  #ticket .fmt {
+    order: 7;
+  }
+  #ticket .bt {
+    order: 8;
+  }
+  #ticket .hint {
+    order: 9;
+  }
+  #ticket .lnk {
+    order: 10;
+    align-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ticket .bx,
+  #ticket .bx:after {
+    transition: none;
+  }
+}

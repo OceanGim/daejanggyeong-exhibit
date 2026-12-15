@@ -548,7 +548,7 @@ p,
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50%;
+  width: calc(50% + 1px);
   z-index: 2;
   pointer-events: none;
   transition: transform .7s cubic-bezier(.6, .05, .3, 1);
@@ -564,12 +564,12 @@ p,
 }
 .drape.l {
   left: 0;
-  transform: translateX(-78%);
+  transform: translateX(0);
   box-shadow: inset -1px 0 0 rgba(251, 251, 251, .22), var(--sh2);
 }
 .drape.r {
   right: 0;
-  transform: translateX(78%);
+  transform: translateX(0);
   box-shadow: inset 1px 0 0 rgba(251, 251, 251, .22), var(--sh2);
 }
 .stage.open .drape.l {
@@ -578,14 +578,11 @@ p,
 .stage.open .drape.r {
   transform: translateX(100%);
 }
-.stage.blink .drape.l {
-  transform: translateX(-62%);
-  transition-duration: .18s;
-}
-.stage.blink .drape.r {
-  transform: translateX(62%);
-  transition-duration: .18s;
-}
+.stage:not(.open) .drape{transition-duration:.5s;transition-timing-function:cubic-bezier(.5,0,.4,1)}
+.stage-intro{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:40px 16px;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+.stage.cast .stage-intro{opacity:0;visibility:hidden}
+.stage-intro .intro{margin:0 auto;text-shadow:0 0 3px #0C3765,0 0 10px #0C3765}
+.intro .guide{margin-top:30px;font-size:15.5px;color:var(--sub)}
 .stage-scroll {
   position: relative;
   height: 100%;
@@ -1740,12 +1737,6 @@ html.sx .scr .rod.lo {
     max-width: none;
     padding: 0 6px;
   }
-  .drape.l {
-    transform: translateX(-90%);
-  }
-  .drape.r {
-    transform: translateX(90%);
-  }
   .intro h3 {
     font-size: 18px;
   }
@@ -1974,6 +1965,7 @@ html.sx .scr .rod.lo {
     animation: none;
   }
   .drape,
+  .stage-intro,
   .face .fp,
   .face .fp:before,
   .face .fp:after,
@@ -2080,6 +2072,7 @@ html.sx .scr .rod.lo {
       <div class="stage" data-stage>
         <div class="valance" aria-hidden="true"></div>
         <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
+        <div class="stage-intro" data-stage-intro></div>
         <div class="stage-scroll" data-stage-scroll><div class="stage-in" data-stage-in tabindex="-1"></div></div>
       </div>
       <div class="curtain R" data-curtain="R" role="group" aria-label="오른쪽 막 · 대법원장 탄핵의 주역들"></div>
@@ -2196,8 +2189,9 @@ function theatre(data) {
   document.querySelectorAll("[data-mtotal]").forEach((el) => el.textContent = all.length);
   const withOwn = all.filter((c) => ownN(c) > 0).length;
   const stage = $("[data-stage]"), inn = $("[data-stage-in]"), scr = $("[data-stage-scroll]");
-  inn.innerHTML = `<div class="intro"><p class="label">탄핵의 주역들 무대</p><h3><span class="nw">대법원장</span> <span class="nw">탄핵의 주역들</span></h3>
-    <div class="k"><span><b>${all.length}</b>전체</span><span><b>${withOwn}</b>본인 발언</span><span><b>${all.length - withOwn}</b>본인 발언 없음</span></div></div>`;
+  $("[data-stage-intro]").innerHTML = `<div class="intro"><p class="label">탄핵의 주역들 무대</p><h3><span class="nw">대법원장</span> <span class="nw">탄핵의 주역들</span></h3>
+    <div class="k"><span><b>${all.length}</b>전체</span><span><b>${withOwn}</b>본인 발언</span><span><b>${all.length - withOwn}</b>본인 발언 없음</span></div>
+    <p class="guide">양옆 얼굴을 누르면 막이 열립니다</p></div>`;
   const memberStage = (c) => {
     const r = c.r || { s: [] }, rs = rel[c.id] || [];
     return `<header class="sm-head"><div class="smph">${photoSlot(c.id, `${c.name} 의원 사진`)}</div>
@@ -2205,6 +2199,16 @@ function theatre(data) {
       <div class="pair">${[0, 1].map((k) => side(r.s[k], lab(r.s[k], k))).join("")}</div>
       ${rs.length ? `<h4 class="sm-sub">관련 기록</h4><div class="dj-records">${rs.map((s) => DJ.recordHTML(s)).join("")}</div>` : ""}
       <button type="button" class="sm-back" data-back="${esc(c.id)}">막으로 돌아가기</button>`;
+  };
+  const dl = stage.querySelector(".drape.l");
+  const shut = () => { const t = getComputedStyle(dl).transform; return t === "none" || new DOMMatrix(t).m41 > -1; };
+  let turn = 0, raf = 0, quiet = 0;
+  const idle = () => {
+    const my = ++turn; cancelAnimationFrame(raf); cur = null; quiet = performance.now() + 1200;
+    document.querySelectorAll(".face.on").forEach(f => { f.classList.remove("on"); f.setAttribute("aria-pressed", "false"); });
+    stage.classList.remove("open", "cast");
+    const wait = () => { if (my !== turn) return; if (shut()) inn.innerHTML = ""; else raf = requestAnimationFrame(wait); };
+    wait();
   };
   let cur = null, timer = null, pinned = null;
   const show = (id, viaKey) => {
@@ -2229,17 +2233,17 @@ function theatre(data) {
         inn.style.animation = "";
         scr.scrollTop = 0;
         stage.classList.add("open");
+        if (viaKey) inn.focus({ preventScroll: true });
       };
-      if (RM.matches || !stage.classList.contains("open")) swap();
+      stage.classList.add("cast");
+      const my = ++turn; cancelAnimationFrame(raf);
+      if (RM.matches) swap();
       else {
-        stage.classList.add("blink");
-        setTimeout(() => {
-          stage.classList.remove("blink");
-          swap();
-        }, 180);
+        stage.classList.remove("open");
+        const wait = () => { if (my !== turn) return; if (shut()) swap(); else raf = requestAnimationFrame(wait); };
+        wait();
       }
-    }
-    if (viaKey) inn.focus({ preventScroll: true });
+    } else if (viaKey && stage.classList.contains("open")) inn.focus({ preventScroll: true });
   };
   const live = $("[data-stage-live]");
   const announce = (id) => {
@@ -2259,7 +2263,7 @@ function theatre(data) {
   };
   document.querySelectorAll("[data-curtain]").forEach((cu) => {
     cu.addEventListener("pointerover", (e) => {
-      if (e.pointerType !== "mouse" || pinned) return;
+      if (e.pointerType !== "mouse" || pinned || performance.now() < quiet) return;
       const f = e.target.closest(".face");
       if (!f) return;
       clearTimeout(timer);
@@ -2270,7 +2274,7 @@ function theatre(data) {
     });
     cu.addEventListener("focusin", (e) => {
       const f = e.target.closest(".face");
-      if (f && !pinned && f.matches(":focus-visible")) show(f.dataset.id);
+      if (f && !pinned && performance.now() > quiet && f.matches(":focus-visible")) show(f.dataset.id);
     });
     cu.addEventListener("click", (e) => {
       const f = e.target.closest(".face");
@@ -2300,6 +2304,7 @@ function theatre(data) {
     const b = e.target.closest("[data-back]");
     if (!b) return;
     unpin();
+    idle();
     const f = [...document.querySelectorAll(`.face[data-id="${b.dataset.back}"]`)].find((x) => x.offsetParent);
     if (f) {
       f.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" });

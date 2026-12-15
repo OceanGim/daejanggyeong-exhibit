@@ -34,6 +34,12 @@
   font-display: swap;
   src: url(tk/tk-num-700.woff) format("woff");
 }
+@font-face {
+  font-family: "TK Mont";
+  font-weight: 600;
+  font-display: swap;
+  src: url(tk/tk-mont-600.woff) format("woff");
+}
 #ticket {
   background: #F2F8FF;
   padding: 100px 59px;

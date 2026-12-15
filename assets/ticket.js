@@ -10,26 +10,26 @@
   const BASE = new URL(".", cs.src).href;
   const SITE = "https://oceangim.github.io/daejanggyeong-exhibit/";
   const COUNTER = "https://dj-ticket-counter.vercel.app/api/n";
-  const LAY = { "feed": { "tk": [90, 146.42, 900, 1057.16], "top": [90, 146.42, 900, 66], "wm": [138, 260.42, 500, 115.88], "gl": [138, 396.3, 150, 4], "tally": [138, 672.98, 804, 102.59], "who": [138, 795.58, 804, 85], "perf": [90, 906.58, 900, 36], "stub": [90, 942.58, 900, 261], "qr": [737, 970.58, 205, 205], "cells": [[139, 673.98, 267.33, 100.59], [406.33, 673.98, 267.33, 100.59], [673.66, 673.98, 267.34, 100.59]], "b_top": 186.42, "b_num": 497.3, "b_tag1": 559.3, "b_tag2": 601.14, "b_meta": 644.98, "b_c0": 707.98, "b_c1": 707.98, "b_c2": 707.98, "b_v0": 749.98, "b_v1": 749.98, "b_v2": 749.98, "b_wl": 845.58, "b_wn": 845.58, "b_dt1": 1027.08, "b_dd1": 1058.08, "b_dt2": 1101.08, "b_dd2": 1132.08, "x": 138, "wnx": 237.97 }, "story": { "tk": [110, 343.75, 860, 1232.48], "top": [110, 343.75, 860, 75], "wm": [166, 474.75, 620, 143.69], "gl": [166, 648.44, 150, 4], "tally": [166, 986.44, 748, 121.8], "who": [166, 1138.23, 748, 93], "perf": [110, 1267.23, 860, 36], "stub": [110, 1303.23, 860, 273], "qr": [709, 1337.23, 205, 205], "cells": [[167, 987.44, 248.66, 119.8], [415.66, 987.44, 248.67, 119.8], [664.33, 987.44, 248.67, 119.8]], "b_top": 388.75, "b_num": 778.44, "b_tag1": 857.44, "b_tag2": 903.94, "b_meta": 948.44, "b_c0": 1027.44, "b_c1": 1027.44, "b_c2": 1027.44, "b_v0": 1074.44, "b_v1": 1074.44, "b_v2": 1074.44, "b_wl": 1194.23, "b_wn": 1194.23, "b_dt1": 1393.73, "b_dd1": 1424.73, "b_dt2": 1467.73, "b_dd2": 1498.73, "x": 166, "wnx": 265.97 } };
+  const LAY = { "feed": { "tk": [180, 75, 720, 1200], "sc": [225, 315, 405, 495, 585, 675, 765, 855], "scY": [75, 1275], "scR": 18, "eb": [232, 150, 616, 160], "ttl": [232, 211, 616], "rules": [369.97, 591.41], "l2": [470.97, 542.69, 58.8], "l3": 657.41, "num": 818.16, "fb": 814.16, "grid": 850.16, "dt": 894.16, "nm": 934.16, "dd": 931.16, "perf": 964, "qr": [232, 1022, 205], "st": [1066.2, 1105.59, 1133.59, 1173.59, 1200.19], "stx": 465 }, "story": { "tk": [150, 330, 780, 1260], "sc": [199, 296, 394, 491, 589, 686, 784, 881], "scY": [330, 1590], "scR": 20, "eb": [206, 407.5, 668, 418], "ttl": [206, 465, 668], "rules": [632.02, 861.67], "l2": [736.02, 813.84, 63.8], "l3": 925.67, "num": 1097.11, "fb": 1093.11, "grid": 1135.11, "dt": 1185.11, "nm": 1228.11, "dd": 1225.11, "perf": 1265, "qr": [206, 1327, 205], "st": [1365.7, 1409.5, 1438.89, 1484.28, 1512.28], "stx": 439 } };
   const WMD = "M0 58.4L61.3 58.3L61.3 113.8L0 113.8L0 58.4ZM21.4 95.8L41 95.8L41 76.5L21.4 76.5L21.4 95.8Z M72.3 127.3L72.3 56.4L95.2 56.3L95.2 127.3Z M9.2 159.5C9.3 154.8 9.6 126.3 9.7 121.6L36.2 121.6L36 139.8L36.7 139.8C47.9 139.8 90.9 138.8 96.8 138.7L96.8 159.5L9.2 159.5Z M107.4 91.6C109.3 91.5 114.3 91.3 120.8 90.6C136.7 88.8 142.4 82.2 142.4 77.1L142.4 76.4L112 76.4L112 58.6L201.5 58.5L201.5 76.3L170.9 76.4L170.9 77C170.7 82.5 176.1 89.4 191.8 90.6C194.9 90.8 198 91 200.9 91C203 91 204.5 90.9 205.4 90.9L200.9 110.4C197.8 110.3 182.1 109.8 175 107.5C166.1 104.7 160.1 100.6 157.1 95.4L156.5 94.4L155.9 95.4C152.9 100.6 146.9 104.7 138 107.5C130.9 109.7 116 110.3 113 110.4L107.4 91.6Z M144 159.6C144 157.4 144.1 148.8 144.4 136.4L144.4 135.7L107.5 135.7L107.5 115.9L205.8 115.8L205.8 135.8L168.7 135.8L169.1 159.7L144 159.7Z M218 58.4L270 58.4L270 76.5L237 76.5L237 128.5L237.6 128.5C237.7 128.5 242 128.6 249.2 128.6C256.6 128.6 264.4 125.7 266.5 124.9L270.9 143C268.9 143.7 262.5 145.9 249.9 145.9C237.8 145.9 222.3 146 219.1 146Z M278 152L278 58.4L297 58.4L297 93L305 93L305 56.3L326 56.3L326 160L305 160L305 111L297 111L297 152Z M337 91.6C338.25 91.5 341.55 91.3 345.84 90.6C356.34 88.8 360.1 82.2 360.1 77.1L360.1 76.4L340.04 76.4L340.04 58.6L399.11 58.5L399.11 76.3L378.91 76.4L378.91 77C378.78 82.5 382.34 89.4 392.7 90.6C394.75 90.8 396.8 91 398.71 91C400.1 91 401.09 90.9 401.68 90.9L398.71 110.4C396.66 110.3 386.3 109.8 381.62 107.5C375.74 104.7 371.78 100.6 369.8 95.4L369.41 94.4L369.01 95.4C367.03 100.6 363.07 104.7 357.2 107.5C352.51 109.7 342.68 110.3 340.7 110.4L337 91.6Z M405 110.9L405 56.5L426.1 56.5L426.1 80.8L436.5 80.1L436.5 100.4L426.1 100.3L426.1 110.9Z M386.6 160.5C371.6 160.5 360.4 158.4 353.4 154.1C347.1 150.3 344 144.9 344 137.6C344 122.1 357.9 114.6 386.6 114.6C415.3 114.6 429.2 122.1 429.2 137.6C429.2 144.9 426.1 150.3 419.8 154.1C412.8 158.3 401.6 160.5 386.6 160.5ZM386.6 130.9C381.4 130.9 374.6 131.9 370.5 133.2C368.8 133.7 367.9 135 367.9 136.9C367.9 138.7 368.8 139.9 370.5 140.6L370.5 140.6C374.7 142 381.4 142.9 386.6 142.9C391.8 142.9 398.6 141.9 402.7 140.6L402.7 140.6C404.4 139.9 405.3 138.7 405.3 136.9C405.3 135 404.4 133.7 402.7 133.2C398.6 131.8 391.8 130.9 386.6 130.9Z M447.5 58.4L500.5 58.4C500.5 80 497.5 97 487.5 112L470.5 103C477.5 93 480.5 86 481 76.5L447.5 76.5Z M518.5 110.9L518.5 56.4L539.5 56.4L539.5 110.9ZM504.5 64L518.5 64L518.5 80L504.5 80ZM504.5 88L518.5 88L518.5 104L504.5 104Z M493.1 160.5C478.1 160.5 466.9 158.4 459.9 154.1C453.6 150.3 450.5 144.9 450.5 137.6C450.5 122.1 464.4 114.6 493.1 114.6C521.8 114.6 535.7 122.1 535.7 137.6C535.7 144.9 532.6 150.3 526.3 154.1C519.3 158.3 508.1 160.5 493.1 160.5ZM493.1 130.9C487.9 130.9 481.1 131.9 477 133.2C475.3 133.7 474.4 135 474.4 136.9C474.4 138.7 475.3 139.9 477 140.6L477 140.6C481.2 142 487.9 142.9 493.1 142.9C498.3 142.9 505.1 141.9 509.2 140.6L509.2 140.6C510.9 139.9 511.8 138.7 511.8 136.9C511.8 135 510.9 133.7 509.2 133.2C505.1 131.8 498.3 130.9 493.1 130.9Z";
   const T = {
-    top: "신전대협 제작 비공식 전시 · 더불어민주당 및 모든 정당과 무관",
-    tag1: "‘고유 권한’을 둘러싼 공인의 발언을",
-    tag2: "원문 그대로, 날짜순으로 새겨 보관합니다.",
-    meta: "공개 발언 기록 전시",
+    eyebrow: "공개 발언 기록 전시",
+    l2: [["그때는", "법이 보장해도", "위헌"], ["지금은", "헌법에 있으니", "권리"]],
+    l3: "할 때마다 달라지는 말들을 기록합니다",
     unit: "번째 입장권",
     fb: "입장권",
     who: "관람객",
-    cells: [["대통령 특별전시", "장"], ["탄핵의 주역들", "명"], ["발언 기록", "건"]],
-    dt1: "발부일",
-    dt2: "관람처",
-    url: "oceangim.github.io/daejanggyeong-exhibit"
+    off: "일반 입장",
+    dt: "발부일",
+    k: "관람처",
+    url: ["oceangim.github.io/", "daejanggyeong-exhibit"],
+    disc: ["신전대협 제작 비공식 전시", "더불어민주당 및 모든 정당과 무관"]
   };
+  const BG = "#0F335A";
   const $ = (s) => sec.querySelector(s);
   const img = $("[data-tk-img]"), on = $("[data-tk-on]"), nm = $("[data-tk-name]"), mk = $("[data-tk-mask]");
   const hint = $("[data-tk-hint]"), live = $("[data-tk-live]");
-  const st = { fmt: "feed", n: null, stats: null, range: "", blob: null, url: "", seq: 0, qr: null, ready: null };
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const st = { fmt: "feed", n: null, blob: null, url: "", seq: 0, qr: null, ready: null };
   function loadScript(src) {
     return new Promise((ok, no) => {
       const s = document.createElement("script");
@@ -38,16 +38,6 @@
       s.onerror = no;
       document.head.appendChild(s);
     });
-  }
-  async function stats() {
-    for (let i = 0; i < 150; i++) {
-      const D2 = window.DJ && window.DJ.data, R2 = window.DJ_R6;
-      const rg = document.querySelector("[data-range]"), rt = rg ? rg.textContent.trim() : "";
-      if (D2 && R2 && /\d{4}\.\d{2}/.test(rt)) return { s: { p: R2.president.length, m: D2.cosponsors.length, r: D2.records.length }, range: rt };
-      await sleep(100);
-    }
-    const D = window.DJ && window.DJ.data, R = window.DJ_R6;
-    return { s: D && R ? { p: R.president.length, m: D.cosponsors.length, r: D.records.length } : null, range: "" };
   }
   async function count() {
     if (!COUNTER) return null;
@@ -72,16 +62,12 @@
   }
   function prep() {
     if (st.ready) return st.ready;
-    const F = ['400 24px "TK Sans"', '500 24px "TK Sans"', '700 24px "TK Sans"', '900 42px "TK Sans"', '700 100px "TK Num"'];
+    const F = ['400 24px "TK Sans"', '500 24px "TK Sans"', '700 24px "TK Sans"', '900 42px "TK Sans"', '700 72px "TK Num"', '600 24px "TK Mont"'];
     st.ready = Promise.all([
       loadScript(BASE + "tk/qrcode.js").then(() => {
         st.qr = qr();
       }),
-      Promise.all(F.map((f) => document.fonts.load(f, "입장권 0123456789"))),
-      stats().then((o) => {
-        st.stats = o.s;
-        st.range = o.range;
-      })
+      Promise.all(F.map((f) => document.fonts.load(f, "입장권 0123456789 abc./-")))
     ]);
     return st.ready;
   }
@@ -106,166 +92,148 @@
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
+  function cssGrad(x, X, Y, W, H, deg, stops) {
+    const a = deg * Math.PI / 180, dx = Math.sin(a), dy = -Math.cos(a), len = Math.abs(W * dx) + Math.abs(H * dy), cx = X + W / 2, cy = Y + H / 2;
+    const g = x.createLinearGradient(cx - dx * len / 2, cy - dy * len / 2, cx + dx * len / 2, cy + dy * len / 2);
+    stops.forEach((s) => g.addColorStop(s[0], s[1]));
+    return g;
+  }
   function draw(fmt) {
     const S = fmt === "story", L = LAY[fmt], W = 1080, H = S ? 1920 : 1350;
     const cv = document.createElement("canvas");
     cv.width = W;
     cv.height = H;
     const x = cv.getContext("2d"), LS = "letterSpacing" in x;
-    const txt = (s, X, Y, font, size, col, ls, al) => {
-      x.font = font.replace("#", size + "px");
-      x.fillStyle = col;
+    const font = (w, size, fam) => `${w} ${size}px ${fam || '"TK Sans"'}, sans-serif`;
+    const set = (f, ls, size) => {
+      x.font = f;
+      if (LS) x.letterSpacing = (ls == null ? -0.02 : ls) * size + "px";
+    };
+    const wid = (s, w, size, ls, fam) => {
+      set(font(w, size, fam), ls, size);
+      return x.measureText(s).width;
+    };
+    const txt = (s, X, Y, w, size, ls, al, fam) => {
+      set(font(w, size, fam), ls, size);
+      x.fillStyle = "#fff";
       x.textAlign = al || "left";
       x.textBaseline = "alphabetic";
-      if (LS) x.letterSpacing = (ls == null ? -0.02 : ls) * size + "px";
       x.fillText(s, X, Y);
       return x.measureText(s).width;
     };
-    const wid = (s, font, size, ls) => {
-      x.font = font.replace("#", size + "px");
-      if (LS) x.letterSpacing = (ls == null ? -0.02 : ls) * size + "px";
-      return x.measureText(s).width;
-    };
-    const SANS = (w) => `${w} # "TK Sans", sans-serif`;
-    x.fillStyle = "#F2F8FF";
+    const [tx, ty, tw, th] = L.tk, cx = tx + tw / 2, [px, , pw] = L.eb, pr = px + pw;
+    x.fillStyle = BG;
     x.fillRect(0, 0, W, H);
-    const [tx, ty, tw, th] = L.tk;
-    x.save();
-    x.fillStyle = "#fff";
-    x.shadowColor = "rgba(0,0,0,.12)";
-    x.shadowBlur = 28;
-    x.shadowOffsetY = 14;
-    rr(tx, ty, tw, th, 20, x);
+    rr(tx, ty, tw, th, 28, x);
+    x.fillStyle = cssGrad(x, tx, ty, tw, th, 165, [[0, "#2BA84A"], [0.34, "#14A0A0"], [0.68, "#0E6FC0"], [1, "#1F4FA6"]]);
     x.fill();
-    x.shadowColor = "rgba(0,0,0,.1)";
-    x.shadowBlur = 6;
-    x.shadowOffsetY = 3;
+    x.fillStyle = cssGrad(x, tx, ty, tw, th, 180, [[0, "rgba(15,51,90,.42)"], [0.4, "rgba(15,51,90,.32)"], [0.7, "rgba(15,51,90,.12)"], [1, "rgba(15,51,90,0)"]]);
     x.fill();
-    x.restore();
-    x.save();
-    rr(tx, ty, tw, th, 20, x);
-    x.clip();
-    x.fillStyle = "#fff";
-    x.fillRect(tx, ty, tw, th);
-    x.fillStyle = "#004EA1";
-    x.fillRect(...L.top);
-    txt(T.top, tx + tw / 2, L.b_top, SANS(500), S ? 25 : 24, "#fff", null, "center");
+    x.fillStyle = BG;
+    L.scY.forEach((y) => L.sc.forEach((c) => {
+      x.beginPath();
+      x.arc(c, y, L.scR, 0, Math.PI * 2);
+      x.fill();
+    }));
     {
-      const [wx, wy, ww] = L.wm, k = ww / 582.5;
+      const [, ey, , eb] = L.eb, w = txt(T.eyebrow, cx, eb, 500, S ? 24 : 23, null, "center");
+      x.fillStyle = "#fff";
+      x.fillRect(px, ey - 1, cx - w / 2 - 18 - px, 2);
+      x.fillRect(cx + w / 2 + 18, ey - 1, pr - (cx + w / 2 + 18), 2);
+    }
+    {
+      const [gx, gy, gw] = L.ttl, k = gw / 539.5;
       x.save();
-      x.translate(wx + 2 * k, wy - 27 * k);
+      x.translate(gx, gy - 56.3 * k);
       x.scale(k, k);
-      const g = x.createLinearGradient(0, 0, 539.5, 0);
-      [[0, "#2BA84A"], [0.38, "#14A0A0"], [0.7, "#0E6FC0"], [1, "#1F4FA6"]].forEach((a) => g.addColorStop(...a));
-      x.fillStyle = g;
+      x.fillStyle = "#fff";
       x.fill(new Path2D(WMD));
-      x.translate(558.5, 53);
-      x.rotate(-8 * Math.PI / 180);
-      x.translate(-558.5, -53);
-      const g2 = x.createLinearGradient(542, 33, 575, 72);
-      g2.addColorStop(0, "#2D9BE0");
-      g2.addColorStop(1, "#1A4FA8");
-      [[544.12, 34.02, 28.75, 37.95, 2.07, g2], [542.28, 33.34, 32.43, 5.06, 1.61, g2], [542.28, 67.38, 32.43, 5.06, 1.61, g2], [549.3, 43.45, 18.4, 3.22, 1.61, "#fff"], [549.3, 51.05, 18.4, 3.22, 1.61, "#fff"], [549.3, 58.63, 11.04, 3.22, 1.61, "#fff"]].forEach(([a, b, c, d, r, f]) => {
-        x.fillStyle = f;
-        rr(a, b, c, d, r, x);
-        x.fill();
-      });
       x.restore();
     }
+    x.fillStyle = "#fff";
+    L.rules.forEach((y) => x.fillRect(px, y, pw, 2));
     {
-      const [gx, gy, gw, gh] = L.gl, g = x.createLinearGradient(gx, 0, gx + gw, 0);
-      [[0, "#2BA84A"], [1 / 3, "#14A0A0"], [2 / 3, "#0E6FC0"], [1, "#1F4FA6"]].forEach((a) => g.addColorStop(...a));
-      x.fillStyle = g;
-      x.fillRect(gx, gy, gw, gh);
-    }
-    if (st.n) {
-      const w = txt(String(st.n), L.x, L.b_num, '700 # "TK Num", sans-serif', S ? 124 : 100, "#0F335A", -0.02);
-      txt(T.unit, L.x + w + 12, L.b_num, SANS(900), S ? 50 : 42, "#0F335A", -0.04);
-    } else txt(T.fb, L.x, L.b_num, SANS(900), S ? 96 : 80, "#0F335A", -0.04);
-    txt(T.tag1, L.x, L.b_tag1, SANS(400), S ? 30 : 27, "#111");
-    txt(T.tag2, L.x, L.b_tag2, SANS(400), S ? 30 : 27, "#111");
-    txt(st.range ? `${T.meta} · ${st.range}` : T.meta, L.x, L.b_meta, SANS(400), 25, "#666");
-    {
-      const [ax, ay, aw, ah] = L.tally;
-      x.strokeStyle = "#E6E6E6";
-      x.lineWidth = 1;
-      rr(ax + 0.5, ay + 0.5, aw - 1, ah - 1, 20, x);
-      x.stroke();
-      L.cells.forEach(([cx, , cw], i) => {
-        if (i) {
-          x.fillStyle = "#E6E6E6";
-          x.fillRect(cx, ay + 1, 1, ah - 2);
-        }
-        const mid = cx + (i ? 1 : 0) + (cw - (i ? 1 : 0)) / 2, v = st.stats ? String([st.stats.p, st.stats.m, st.stats.r][i]) : "";
-        txt(T.cells[i][0], mid, L["b_c" + i], SANS(400), 22, "#666", null, "center");
-        if (v) {
-          const bs = S ? 44 : 38, a = wid(v, SANS(700), bs), u = wid(T.cells[i][1], SANS(400), 22), s0 = mid - (a + 3 + u) / 2;
-          txt(v, s0, L["b_v" + i], SANS(700), bs, "#111");
-          txt(T.cells[i][1], s0 + a + 3, L["b_v" + i], SANS(400), 22, "#666");
-        }
+      let f = L.l2[2];
+      const cw = (s) => [0, 1, 2].map((i) => Math.max(...T.l2.map((r) => wid(r[i], i ? 900 : 500, s, -0.04))));
+      let c = cw(f), tot = c[0] + c[1] + c[2] + 0.6 * f;
+      if (tot > pw) {
+        f = Math.floor(f * pw / tot * 10) / 10;
+        c = cw(f);
+        tot = c[0] + c[1] + c[2] + 0.6 * f;
+      }
+      const x0 = cx - tot / 2, x1 = x0 + c[0] + 0.3 * f, x2 = x1 + c[1] + 0.3 * f + c[2];
+      T.l2.forEach((r, i) => {
+        const y = L.l2[i];
+        txt(r[0], x0, y, 500, f, -0.04);
+        txt(r[1], x1, y, 900, f, -0.04);
+        txt(r[2], x2, y, 900, f, -0.04, "right");
       });
     }
-    txt(T.who, L.x, L.b_wl, SANS(400), 25, "#666");
+    txt(T.l3, cx, L.l3, 500, S ? 31 : 29, null, "center");
+    if (st.n) {
+      const ns = String(st.n), a = wid(ns, 700, S ? 80 : 72, -0.01, '"TK Num"'), b = wid(T.unit, 900, S ? 38 : 34, -0.04), s0 = cx - (a + 10 + b) / 2;
+      txt(ns, s0, L.num, 700, S ? 80 : 72, -0.01, "left", '"TK Num"');
+      txt(T.unit, s0 + a + 10, L.num, 900, S ? 38 : 34, -0.04);
+    } else txt(T.fb, cx, L.fb, 900, S ? 56 : 50, -0.04, "center");
+    x.fillStyle = "#fff";
+    x.fillRect(px, L.grid, pw, 2);
+    txt(T.who, px, L.dt, 400, S ? 22 : 21);
+    txt(T.dt, pr, L.dt, 400, S ? 22 : 21, null, "right");
+    const dw = txt(kst(), pr, L.dd, 600, S ? 34 : 31, 0, "right", '"TK Mont"');
     {
-      const parts = nameParts(), ns = S ? 62 : 56, max = L.who[0] + L.who[2] - L.wnx;
+      const parts = nameParts(), ns = S ? 34 : 31, max = pr - dw - 30 - px;
       if (parts) {
-        const F = '700 # "TK Name", "TK Sans", sans-serif';
-        const meas = (s2) => parts.reduce((t, [c, m]) => t + (m ? wid(c, F, s2 * 0.58) + s2 * 0.58 * 0.12 : wid(c, F, s2)), 0);
+        const F = '"TK Name", "TK Sans"', k = 0.58;
+        const meas = (s2) => parts.reduce((t, [c, m]) => t + (m ? wid(c, 700, s2 * k, null, F) + s2 * k * 0.12 : wid(c, 700, s2, null, F)), 0);
         let s = ns;
-        while (s > 28 && meas(s) > max) s -= 2;
-        let cx = L.wnx;
+        while (s > 18 && meas(s) > max) s -= 1;
+        let nx = px;
         parts.forEach(([c, m]) => {
           if (m) {
-            x.globalAlpha = 0.7;
-            cx += s * 0.58 * 0.06;
-            cx += txt(c, cx, L.b_wn - s * 0.58 * 0.22, F, s * 0.58, "#111");
-            cx += s * 0.58 * 0.06;
+            x.globalAlpha = 0.8;
+            nx += s * k * 0.06;
+            nx += txt(c, nx, L.nm - s * k * 0.22, 700, s * k, null, "left", F);
+            nx += s * k * 0.06;
             x.globalAlpha = 1;
-          } else cx += txt(c, cx, L.b_wn, F, s, "#111");
+          } else nx += txt(c, nx, L.nm, 700, s, null, "left", F);
         });
-      }
-      const [wx, wy, ww, wh] = L.who;
-      x.fillStyle = "#0F335A";
-      x.fillRect(wx, wy + wh - 3, ww, 3);
+      } else txt(T.off, px, L.nm, 700, ns);
     }
     {
-      const [, py] = L.perf;
-      x.strokeStyle = "#C9D6E6";
+      const py = L.perf;
+      x.strokeStyle = "rgba(255,255,255,.85)";
       x.lineWidth = 3;
       x.setLineDash([9, 6]);
       x.beginPath();
-      x.moveTo(tx + 34, py + 18.5);
-      x.lineTo(tx + tw - 34, py + 18.5);
+      x.moveTo(tx + 36, py + 20.5);
+      x.lineTo(tx + tw - 36, py + 20.5);
       x.stroke();
       x.setLineDash([]);
+      x.fillStyle = BG;
+      [tx, tx + tw].forEach((c) => {
+        x.beginPath();
+        x.arc(c, py + 20, 20, 0, Math.PI * 2);
+        x.fill();
+      });
     }
     {
-      const [sx, sy, sw, sh] = L.stub;
-      x.fillStyle = "#0F335A";
-      x.fillRect(sx, sy, sw, sh);
-      txt(T.dt1, L.x, L.b_dt1, SANS(400), 21, "#A9C1DD");
-      txt(kst(), L.x, L.b_dd1, SANS(500), 24, "#fff");
-      txt(T.dt2, L.x, L.b_dt2, SANS(400), 21, "#A9C1DD");
-      txt(T.url, L.x, L.b_dd2, SANS(500), 24, "#fff");
-      const qx = Math.round(L.qr[0]), qy = Math.round(L.qr[1]), qw = L.qr[2];
+      const [qx, qy, qw] = L.qr;
       x.fillStyle = "#fff";
-      rr(qx, qy, qw, qw, 10, x);
+      rr(qx, qy, qw, qw, 12, x);
       x.fill();
       if (st.qr) {
         const n = st.qr.n, m = Math.floor(qw / (n + 8)), o = Math.round((qw - m * n) / 2);
-        x.fillStyle = "#0F335A";
+        x.fillStyle = BG;
         st.qr.m.forEach(([c, r]) => x.fillRect(qx + o + c * m, qy + o + r * m, m, m));
       }
     }
-    x.restore();
     {
-      const [, py] = L.perf;
-      x.fillStyle = "#F2F8FF";
-      [tx, tx + tw].forEach((cx) => {
-        x.beginPath();
-        x.arc(cx, py + 18, 18, 0, Math.PI * 2);
-        x.fill();
-      });
+      const X = L.stx, Y = L.st;
+      txt(T.k, X, Y[0], 400, S ? 22 : 21);
+      txt(T.url[0], X, Y[1], 600, S ? 21 : 20, 0, "left", '"TK Mont"');
+      txt(T.url[1], X, Y[2], 600, S ? 21 : 20, 0, "left", '"TK Mont"');
+      txt(T.disc[0], X, Y[3], 500, S ? 20 : 19);
+      txt(T.disc[1], X, Y[4], 500, S ? 20 : 19);
     }
     return cv;
   }

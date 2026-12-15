@@ -52,7 +52,7 @@
   async function count() {
     if (!COUNTER) return null;
     try {
-      const c = new AbortController(), t = setTimeout(() => c.abort(), 3e3);
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 2e3);
       const r = await fetch(COUNTER, { method: "POST", signal: c.signal, cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
       clearTimeout(t);
       const j = await r.json();
@@ -81,9 +81,6 @@
       stats().then((o) => {
         st.stats = o.s;
         st.range = o.range;
-      }),
-      count().then((n) => {
-        st.n = n;
       })
     ]);
     return st.ready;
@@ -315,7 +312,29 @@
     a.click();
     a.remove();
   }
+  let tried = false;
+  async function issue() {
+    if (st.n || tried) return;
+    tried = true;
+    let n = null;
+    try {
+      n = parseInt(sessionStorage.getItem("djTkN"), 10) || null;
+    } catch (e) {
+    }
+    if (!n) {
+      n = await count();
+      if (n) try {
+        sessionStorage.setItem("djTkN", String(n));
+      } catch (e) {
+      }
+    }
+    if (n) {
+      st.n = n;
+      st.blob = null;
+    }
+  }
   async function ensure() {
+    await issue();
     if (!st.blob || tmr) {
       clearTimeout(tmr);
       tmr = 0;

@@ -2198,7 +2198,7 @@ function theatre(data) {
       <div><p class="pt">${esc(c.party)} · 탄핵의 주역</p><h3>${esc(c.name)}</h3>${c.district ? `<p class="ds">${esc(c.district)}</p>` : ""}</div></header>
       <div class="pair">${[0, 1].map((k) => side(r.s[k], lab(r.s[k], k))).join("")}</div>
       ${rs.length ? `<h4 class="sm-sub">관련 기록</h4><div class="dj-records">${rs.map((s) => DJ.recordHTML(s)).join("")}</div>` : ""}
-      <button type="button" class="sm-back" data-back="${esc(c.id)}">막으로 돌아가기</button>`;
+      <button type="button" class="sm-back" data-back="${esc(c.id)}">막닫기</button>`;
   };
   const dl = stage.querySelector(".drape.l");
   const shut = () => { const t = getComputedStyle(dl).transform; return t === "none" || new DOMMatrix(t).m41 > -1; };
@@ -2306,10 +2306,7 @@ function theatre(data) {
     unpin();
     idle();
     const f = [...document.querySelectorAll(`.face[data-id="${b.dataset.back}"]`)].find((x) => x.offsetParent);
-    if (f) {
-      f.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" });
-      f.focus({ preventScroll: true });
-    }
+    if (f) f.focus({ preventScroll: true });
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && pinned && !modalAtEsc) unpin();

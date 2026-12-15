@@ -155,18 +155,41 @@
       let f = L.l2[2] * 1.5;
       const mw = (s) => Math.max(...T.main.map((r) => wid(r, 900, s, -0.04)));
       if (mw(f) > pw) f = Math.floor(f * pw / mw(f) * 10) / 10;
-      // vertically center the 2-line block between the two rules using real glyph bounds
       set(font(900, f), -0.04, f);
       const m0 = x.measureText(T.main[0]), m1 = x.measureText(T.main[1]);
       const lh = f * 1.22, top = -m0.actualBoundingBoxAscent, bot = lh + m1.actualBoundingBoxDescent;
       const mid = (L.rules[0] + 2 + L.rules[1]) / 2, b0 = mid - (top + bot) / 2;
       T.main.forEach((r, i) => txt(r, cx, b0 + i * lh, 900, f, -0.04, "center"));
     }
-    if (st.n) {
-      const ns = String(st.n), a = wid(ns, 700, S ? 80 : 72, -0.01, '"TK Num"'), b = wid(T.unit, 900, S ? 38 : 34, -0.04), s0 = cx - (a + 10 + b) / 2;
-      txt(ns, s0, L.num, 700, S ? 80 : 72, -0.01, "left", '"TK Num"');
-      txt(T.unit, s0 + a + 10, L.num, 900, S ? 38 : 34, -0.04);
-    } else txt(T.fb, cx, L.fb, 900, S ? 56 : 50, -0.04, "center");
+    {
+      const band0 = L.rules[1] + 2, band1 = L.grid, mid = (band0 + band1) / 2;
+      const box = (s, w, f, ls, fam) => {
+        set(font(w, f, fam), ls, f);
+        const m = x.measureText(s);
+        return [m.width, m.actualBoundingBoxAscent, m.actualBoundingBoxDescent];
+      };
+      if (st.n) {
+        const ns = String(st.n);
+        let fn = (S ? 80 : 72) * 1.5, fu = (S ? 38 : 34) * 1.5, g = 15;
+        const tot = () => box(ns, 700, fn, -0.01, '"TK Num"')[0] + g + box(T.unit, 900, fu, -0.04)[0];
+        if (tot() > pw) {
+          const k = Math.floor(pw / tot() * 1e3) / 1e3;
+          fn *= k;
+          fu *= k;
+          g *= k;
+        }
+        const A = box(ns, 700, fn, -0.01, '"TK Num"'), B = box(T.unit, 900, fu, -0.04), s0 = cx - (A[0] + g + B[0]) / 2;
+        const asc = Math.max(A[1], B[1]), dsc = Math.max(A[2], B[2]), y = mid + (asc - dsc) / 2;
+        txt(ns, s0, y, 700, fn, -0.01, "left", '"TK Num"');
+        txt(T.unit, s0 + A[0] + g, y, 900, fu, -0.04);
+      } else {
+        let f = (S ? 56 : 50) * 1.5;
+        const w0 = box(T.fb, 900, f, -0.04)[0];
+        if (w0 > pw) f = Math.floor(f * pw / w0 * 10) / 10;
+        const [, asc, dsc] = box(T.fb, 900, f, -0.04);
+        txt(T.fb, cx, mid + (asc - dsc) / 2, 900, f, -0.04, "center");
+      }
+    }
     x.fillStyle = "#fff";
     x.fillRect(px, L.grid, pw, 2);
     txt(T.who, px, L.dt, 400, S ? 22 : 21);

@@ -198,6 +198,38 @@ p,
 .hero .r p + p {
   margin-top: 12px;
 }
+.xq {
+  margin: 28px 0 0;
+  padding: 24px 28px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.xq .who b {
+  font-size: 18px;
+}
+.xq .q {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.xq .meta a {
+  font-weight: 700;
+  color: var(--wood);
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .xq {
+    margin-top: 20px;
+    padding: 18px 16px;
+  }
+  .xq .q {
+    font-size: 1rem;
+    padding: 14px;
+  }
+}
 .car {
   position: relative;
 }
@@ -1163,6 +1195,7 @@ html.dj-static .car .blk {
         <p class="cnt" data-cnt aria-hidden="true"></p>
       </div>
     </div>
+    <figure class="xq" data-xq aria-label="요미우리신문 기자 질의 · 보도: 한국경제"><p class="who"><b>요미우리신문 기자</b> <span class="nw">(보도: 한국경제)</span></p><blockquote class="q">일본 요미우리신문 기자는 설명을 <span class="nw">“들을수록</span> 국민의힘 등에 대한 정치적 보복을 정당화하려는 의도로 <span class="nw">느껴진다”고 말했다</span></blockquote><figcaption class="meta"><span class="dj-badge press">기사 확인</span><span class="src">2026-12-15 민주당 외신 설명회 질의 중</span><span class="src">출처: <span class="nw">한국경제(한경닷컴)</span> <span class="nw">이정우 기자</span> · <span class="nw">2026.12.15</span></span><a data-xq-a>기사 원문 ↗</a></figcaption></figure>
   </div></section>
 
 <section class="sec" id="members"><div class="wrap">
@@ -1235,6 +1268,11 @@ function photoSlot(id, alt, tone) {
   return `<span class="ph${tone ? " alt" : ""}">${SIL}${img}</span>`;
 }
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : "";
+document.querySelectorAll("a[data-xq-a]").forEach((a) => {
+  a.href = "https://www.hankyung.com/article/202612150920H";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+});
 const PER = [["그때", "2024.12~2025.04 윤석열 탄핵 국면", "2024-12", "2025-04"], ["지금", "2026.11~12 대법원장 탄핵소추", "2026-11", "2026-12"]];
 const inPer = (x, k) => !x || !x.d || x.d.slice(0, 7) >= PER[k][2] && x.d.slice(0, 7) <= PER[k][3];
 const PAIR = PER.map(([a, b]) => [`<b>${a}</b> <span class="pd">${b}</span>`, `<b>${a}</b>`]);

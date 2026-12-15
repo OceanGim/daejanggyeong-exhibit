@@ -916,6 +916,25 @@ p,
   cursor: pointer;
   white-space: nowrap;
 }
+.xq {
+  max-width: 880px;
+  margin: 48px auto 0;
+  border-radius: var(--r);
+  padding: 36px 40px 32px;
+}
+.xq .q {
+  margin: 0;
+  font-size: 24px;
+}
+@media (max-width: 700px) {
+  .xq {
+    margin-top: 32px;
+    padding: 26px 20px 22px;
+  }
+  .xq .q {
+    font-size: 20px;
+  }
+}
 .special {
   background: var(--s1);
   padding: var(--sec) 0;
@@ -2006,6 +2025,7 @@ html.sx .scr .rod.lo {
       <div class="boards" data-boards tabindex="0" role="region" aria-label="대통령 특별전시 판 · 옆으로 밀거나 왼쪽·오른쪽 화살표 키로 넘김"></div>
       <button type="button" class="arw r" data-gnext aria-label="다음 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
+    <div class="wrap"><figure class="xq qa" data-xq aria-label="요미우리신문 기자 질의 · 보도: 한국경제"><p class="who"><b>요미우리신문 기자</b> <span class="nw">(보도: 한국경제)</span></p><blockquote class="q">일본 요미우리신문 기자는 설명을 <span class="nw">“들을수록</span> 국민의힘 등에 대한 정치적 보복을 정당화하려는 의도로 <span class="nw">느껴진다”고 말했다</span></blockquote><figcaption class="meta"><span class="dj-badge press">기사 확인</span><span class="src">2026-12-15 민주당 외신 설명회 질의 중</span><span class="src">출처: <span class="nw">한국경제(한경닷컴)</span> <span class="nw">이정우 기자</span> · <span class="nw">2026.12.15</span></span><a data-xq-a>기사 원문 ↗</a></figcaption></figure></div>
   </section>
   <p class="prog" data-prog aria-hidden="true"></p>
 
@@ -2091,6 +2111,11 @@ function photoSlot(id, alt) {
   return `<span class="ph">${SIL}${img}</span>`;
 }
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>` : "";
+document.querySelectorAll("a[data-xq-a]").forEach((a) => {
+  a.href = "https://www.hankyung.com/article/202612150920H";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+});
 const PER = [["①", "그때", "2024.12~2025.04 윤석열 탄핵 국면", "2024-12", "2025-04"], ["②", "지금", "2026.11~12 대법원장 탄핵소추", "2026-11", "2026-12"]];
 const inPer = (x, k) => !x || !x.d || x.d.slice(0, 7) >= PER[k][3] && x.d.slice(0, 7) <= PER[k][4];
 const PAIR = PER.map(([n, a, b]) => [`${n} <b>${a}</b> <span class="pd">${b}</span>`, `${n} <b>${a}</b>`]);

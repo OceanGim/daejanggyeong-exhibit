@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/fonts_A.css">
 <link rel="stylesheet" href="assets/ticket.css">
+<link rel="stylesheet" href="assets/report.css">
 <style>@font-face {
   font-family: "Yeon Sung";
   font-style: normal;
@@ -1246,7 +1247,8 @@ html.dj-static .car .blk {
 </section>
 </main>
 <footer class="ft" id="about"><div class="wrap">
-  <section class="tip" data-tip aria-labelledby="tip-h" hidden><strong id="tip-h">제보</strong><p><a data-tip-a></a></p></section>
+  <section class="tip" data-tip aria-labelledby="tip-h" hidden><strong id="tip-h">제보</strong><p><button type="button" class="rp-open" data-rp-open aria-expanded="false" aria-controls="rp">발언 제보하기</button></p></section>
+  <div class="rp" id="rp" hidden></div>
   <p class="dj-credit"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
 </div></footer>
 
@@ -1499,14 +1501,9 @@ function carousel() {
 ((window.DJ_VERIFIED || {}).statements || {}).statements && DJ_VERIFIED.statements.statements.forEach((x) => ["speaker", "party_at_time"].forEach((k) => {
   if (x[k]) x[k] = x[k].replace("공동발의 의원", "대법원장 탄핵의 주역들").replace("공동발의자 소속", "탄핵의 주역들 소속");
 }));
-const TIP_MAIL = "nscr@jdhp.kr";
 {
-  const s = document.querySelector("[data-tip]"), a = s && s.querySelector("[data-tip-a]");
-  if (s && TIP_MAIL) {
-    a.href = "mailto:" + TIP_MAIL + "?subject=" + encodeURIComponent("민주대장경 제보");
-    a.textContent = TIP_MAIL;
-    s.hidden = false;
-  }
+  const s = document.querySelector("[data-tip]");
+  if (s) s.hidden = false;
 }
 DJ.init({ modalClass: "v1", grid: document.createElement("div"), card: () => "" }).then((data) => {
   {
@@ -1518,5 +1515,7 @@ DJ.init({ modalClass: "v1", grid: document.createElement("div"), card: () => "" 
 });
 </script>
 <script src="assets/ticket.js"></script>
+<script src="assets/report_members.js"></script>
+<script src="assets/report.js"></script>
 </body>
 </html>

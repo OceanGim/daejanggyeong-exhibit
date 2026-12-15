@@ -152,10 +152,15 @@
     x.fillStyle = "#fff";
     L.rules.forEach((y) => x.fillRect(px, y, pw, 2));
     {
-      let f = L.l2[2];
+      let f = L.l2[2] * 1.5;
       const mw = (s) => Math.max(...T.main.map((r) => wid(r, 900, s, -0.04)));
       if (mw(f) > pw) f = Math.floor(f * pw / mw(f) * 10) / 10;
-      T.main.forEach((r, i) => txt(r, cx, L.l2[i], 900, f, -0.04, "center"));
+      // vertically center the 2-line block between the two rules using real glyph bounds
+      set(font(900, f), -0.04, f);
+      const m0 = x.measureText(T.main[0]), m1 = x.measureText(T.main[1]);
+      const lh = f * 1.22, top = -m0.actualBoundingBoxAscent, bot = lh + m1.actualBoundingBoxDescent;
+      const mid = (L.rules[0] + 2 + L.rules[1]) / 2, b0 = mid - (top + bot) / 2;
+      T.main.forEach((r, i) => txt(r, cx, b0 + i * lh, 900, f, -0.04, "center"));
     }
     if (st.n) {
       const ns = String(st.n), a = wid(ns, 700, S ? 80 : 72, -0.01, '"TK Num"'), b = wid(T.unit, 900, S ? 38 : 34, -0.04), s0 = cx - (a + 10 + b) / 2;

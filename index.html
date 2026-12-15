@@ -2141,10 +2141,10 @@ document.querySelectorAll("a[data-xq-a]").forEach((a) => {
   a.target = "_blank";
   a.rel = "noopener noreferrer";
 });
-const PER = [["①", "그때", "2024.12~2025.04 윤석열 탄핵 국면", "2024-12", "2025-04"], ["②", "지금", "2026.11~12 대법원장 탄핵소추", "2026-11", "2026-12"]];
-const inPer = (x, k) => !x || !x.d || x.d.slice(0, 7) >= PER[k][3] && x.d.slice(0, 7) <= PER[k][4];
-const PAIR = PER.map(([n, a, b]) => [`${n} <b>${a}</b> <span class="pd">${b}</span>`, `${n} <b>${a}</b>`]);
-const lab = (x, k) => PAIR[k][inPer(x, k) ? 0 : 1];
+const PER = [["①", "그때", "2024-12", "2025-04"], ["②", "지금", "2026-11", "2026-12"]];
+const inPer = (x, k) => !x || !x.d || x.d.slice(0, 7) >= PER[k][2] && x.d.slice(0, 7) <= PER[k][3];
+const PAIR = PER.map(([n, a]) => `${n} <b>${a}</b>`);
+const lab = (x, k) => PAIR[k];
 const isOwn = (x) => !!(x && x.st === "own" && x.t && x.u);
 function side(x, l) {
   x = x || { st: "pending" };

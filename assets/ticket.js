@@ -203,7 +203,7 @@
       const py = L.perf;
       x.strokeStyle = "rgba(255,255,255,.85)";
       x.lineWidth = 3;
-      x.setLineDash([9, 6]);
+      x.setLineDash([6, 3]);
       x.beginPath();
       x.moveTo(tx + 36, py + 20.5);
       x.lineTo(tx + tw - 36, py + 20.5);

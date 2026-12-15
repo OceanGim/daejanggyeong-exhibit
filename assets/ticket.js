@@ -6,7 +6,7 @@
   const sec = document.getElementById("ticket"); if (!sec) return;
   const cs = document.currentScript; if (!cs || !cs.src) { sec.hidden = true; return; } // 단일 파일 사본 등: 자산 경로를 알 수 없으면 숨김
   const BASE = new URL(".", cs.src).href;
-  const SITE = "https://oceangim.github.io/daejanggyeong-exhibit/";
+  const SITE = "https://jdhp.kr/mjdjg";
   // 순번 서버 주소. 비어 있거나 응답이 없으면 큰 글자는 '입장권'만 쓴다(무작위 번호 없음). 서버에는 이름을 보내지 않는다.
   const COUNTER = "https://dj-ticket-counter.vercel.app/api/n";
   const LAY = {"feed":{"tk":[180,75,720,1200],"sc":[225.0,315.0,405.0,495.0,585.0,675.0,765.0,855.0],"scY":[75,1275],"scR":18.0,"eb":[232,150.0,616,160],"ttl":[232,211,616],"rules":[369.97,591.41],"l2":[470.97,542.69,58.8],"l3":657.41,"num":818.16,"fb":814.16,"grid":850.16,"dt":894.16,"nm":934.16,"dd":931.16,"perf":964,"qr":[232,1022,205],"st":[1066.2,1105.59,1133.59,1173.59,1200.19],"stx":465},"story":{"tk":[150,330,780,1260],"sc":[199.0,296.0,394.0,491.0,589.0,686.0,784.0,881.0],"scY":[330,1590],"scR":20.0,"eb":[206,407.5,668,418],"ttl":[206,465,668],"rules":[632.02,861.67],"l2":[736.02,813.84,63.8],"l3":925.67,"num":1097.11,"fb":1093.11,"grid":1135.11,"dt":1185.11,"nm":1228.11,"dd":1225.11,"perf":1265,"qr":[206,1327,205],"st":[1365.7,1409.5,1438.89,1484.28,1512.28],"stx":439}};
@@ -16,7 +16,7 @@
     eyebrow: "공개 발언 기록 전시",
     main: ["할 때마다 달라지는", "말들을 기록합니다"],
     unit: "번째 입장권", fb: "입장권", who: "관람객", off: "일반 입장", dt: "발부일",
-    k: "관람처", url: ["oceangim.github.io/", "daejanggyeong-exhibit"],
+    k: "관람처", url: ["jdhp.kr/", "mjdjg"],
     disc: ["신전대협 제작 비공식 전시", "더불어민주당 및 모든 정당과 무관"]
   };
   const BG = "#0F335A";

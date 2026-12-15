@@ -267,6 +267,7 @@
     img.width = 1080;
     img.height = st.fmt === "story" ? 1920 : 1350;
     img.src = st.url;
+    img.dataset.fmt = st.fmt;
     sec.dataset.tkReady = st.fmt + ":" + my;
   }
   let tmr = 0;

@@ -65,8 +65,14 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1080/1350;
+  aspect-ratio: auto 1080/1350;
   background: #F2F8FF;
+}
+#ticket .pv img[data-fmt=story] {
+  width: auto;
+  max-width: 100%;
+  max-height: min(80vh, 924px);
+  margin: 0 auto;
 }
 #ticket .pv img:not([src]) {
   visibility: hidden;

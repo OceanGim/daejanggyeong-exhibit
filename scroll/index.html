@@ -1202,25 +1202,6 @@ p,
 .scr .jump a {
   text-align: left;
 }
-html.sx .special {
-  padding-top: 0;
-}
-html.sx .sx-track {
-  height: 250vh;
-  height: 250svh;
-}
-html.sx .sx-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  align-items: center;
-  overflow: clip;
-}
-html.sx .sx-stage > .wrap {
-  width: 100%;
-}
 html.sx .scr {
   transform: translateY(calc((1 - var(--u,1)) * var(--ph,0px) / 2));
 }
@@ -1234,17 +1215,52 @@ html.sx .scr .mk {
 html.sx .scr .pc2 {
   transform: translateY(calc((1 - var(--u,1)) * var(--ph,0px)));
 }
-html.sx .sx-stage {
-  pointer-events: none;
-}
-html.sx .scr {
-  pointer-events: auto;
-}
 .hg {
+  --bw:min(1080px,calc(100vw - 2 * var(--gut) - 80px));
   position: relative;
 }
+.hg .arw {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color .3s, border-color .3s;
+}
+.hg .arw:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.hg .arw:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.hg .arw:disabled {
+  visibility: hidden;
+}
+.hg .arw.l {
+  left: max(8px, calc((100% - var(--bw)) / 2 - 72px));
+}
+.hg .arw.r {
+  right: max(8px, calc((100% - var(--bw)) / 2 - 72px));
+}
+@media (max-width: 1023px) {
+  .hg .arw {
+    top: calc(12px + var(--bw) * .34);
+    width: 40px;
+    height: 40px;
+  }
+}
 .boards {
-  --bw:min(1080px,calc(100vw - 2 * var(--gut) - 80px));
   position: relative;
   display: flex;
   align-items: center;
@@ -1288,38 +1304,8 @@ html.sx .scr {
   min-width: 0;
   min-height: 24px;
 }
-html.hx .hg-track {
-  height: calc(100vh + var(--hd,0px));
-  height: calc(100svh + var(--hd,0px));
-}
-html.hx .hg-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: clip;
-}
-html.hx .boards {
-  scroll-snap-type: none;
-}
-html.sx .sx-after {
-  margin-top: calc(-1 * var(--gap,0px));
-}
 html.sx .scr .rod.lo {
   transform: translateY(calc((var(--u,1) - 1) * var(--ph,0px)));
-}
-html.sx .scr .r1 {
-  opacity: clamp(0, (var(--u,1) - .12) * 6, 1);
-}
-html.sx .scr .r2 {
-  opacity: clamp(0, (var(--u,1) - .3) * 5, 1);
-  transform: translateY(calc(clamp(0, (.5 - var(--u,1)) * 60, 1) * 16px));
-}
-html.sx .scr .r3 {
-  opacity: clamp(0, (var(--u,1) - .62) * 4, 1);
 }
 .prog {
   position: fixed;
@@ -1494,6 +1480,31 @@ html.sx .scr .r3 {
   font-weight: 700;
   color: #000;
   margin-bottom: 8px;
+}
+.tip {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+.tip[hidden] {
+  display: none;
+}
+.tip strong {
+  font-size: inherit;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+.tip p {
+  margin: 0;
+}
+.tip a {
+  color: var(--blue);
+  font-weight: 500;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 .v4 .dj-backdrop {
   background: rgba(17, 17, 17, .6);
@@ -1820,8 +1831,13 @@ html.sx .scr .r3 {
   .board + .board {
     margin-top: 24px;
   }
-  .boards {
+  .hg {
     --bw:calc(100vw - 72px);
+  }
+  .hg .arw {
+    display: none;
+  }
+  .boards {
     gap: 14px;
     padding-bottom: 20px;
     scroll-padding-inline: 12px;
@@ -1943,6 +1959,7 @@ html.sx .scr .r3 {
   .face .fp:after,
   .prog,
   .jump a,
+  .hg .arw,
   .hd a,
   .tally a,
   .dj-fold-btn {
@@ -1956,7 +1973,7 @@ html.sx .scr .r3 {
   <p class="topband"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
   <div class="wrap">
     <a class="nm" href="#top" aria-label="민주대장경 처음으로"><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="-2 27.0 582.5 135.0" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="djhw" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="539.5" y2="0"><stop offset="0" stop-color="#2BA84A"/><stop offset=".38" stop-color="#14A0A0"/><stop offset=".7" stop-color="#0E6FC0"/><stop offset="1" stop-color="#1F4FA6"/></linearGradient><linearGradient id="djhs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D9BE0"/><stop offset="1" stop-color="#1A4FA8"/></linearGradient></defs><path fill="url(#djhw)" d="M0 58.4L61.3 58.3L61.3 113.8L0 113.8L0 58.4ZM21.4 95.8L41 95.8L41 76.5L21.4 76.5L21.4 95.8Z M72.3 127.3L72.3 56.4L95.2 56.3L95.2 127.3Z M9.2 159.5C9.3 154.8 9.6 126.3 9.7 121.6L36.2 121.6L36 139.8L36.7 139.8C47.9 139.8 90.9 138.8 96.8 138.7L96.8 159.5L9.2 159.5Z M107.4 91.6C109.3 91.5 114.3 91.3 120.8 90.6C136.7 88.8 142.4 82.2 142.4 77.1L142.4 76.4L112 76.4L112 58.6L201.5 58.5L201.5 76.3L170.9 76.4L170.9 77C170.7 82.5 176.1 89.4 191.8 90.6C194.9 90.8 198 91 200.9 91C203 91 204.5 90.9 205.4 90.9L200.9 110.4C197.8 110.3 182.1 109.8 175 107.5C166.1 104.7 160.1 100.6 157.1 95.4L156.5 94.4L155.9 95.4C152.9 100.6 146.9 104.7 138 107.5C130.9 109.7 116 110.3 113 110.4L107.4 91.6Z M144 159.6C144 157.4 144.1 148.8 144.4 136.4L144.4 135.7L107.5 135.7L107.5 115.9L205.8 115.8L205.8 135.8L168.7 135.8L169.1 159.7L144 159.7Z M218 58.4L270 58.4L270 76.5L237 76.5L237 128.5L237.6 128.5C237.7 128.5 242 128.6 249.2 128.6C256.6 128.6 264.4 125.7 266.5 124.9L270.9 143C268.9 143.7 262.5 145.9 249.9 145.9C237.8 145.9 222.3 146 219.1 146Z M278 152L278 58.4L297 58.4L297 93L305 93L305 56.3L326 56.3L326 160L305 160L305 111L297 111L297 152Z M337 91.6C338.25 91.5 341.55 91.3 345.84 90.6C356.34 88.8 360.1 82.2 360.1 77.1L360.1 76.4L340.04 76.4L340.04 58.6L399.11 58.5L399.11 76.3L378.91 76.4L378.91 77C378.78 82.5 382.34 89.4 392.7 90.6C394.75 90.8 396.8 91 398.71 91C400.1 91 401.09 90.9 401.68 90.9L398.71 110.4C396.66 110.3 386.3 109.8 381.62 107.5C375.74 104.7 371.78 100.6 369.8 95.4L369.41 94.4L369.01 95.4C367.03 100.6 363.07 104.7 357.2 107.5C352.51 109.7 342.68 110.3 340.7 110.4L337 91.6Z M405 110.9L405 56.5L426.1 56.5L426.1 80.8L436.5 80.1L436.5 100.4L426.1 100.3L426.1 110.9Z M386.6 160.5C371.6 160.5 360.4 158.4 353.4 154.1C347.1 150.3 344 144.9 344 137.6C344 122.1 357.9 114.6 386.6 114.6C415.3 114.6 429.2 122.1 429.2 137.6C429.2 144.9 426.1 150.3 419.8 154.1C412.8 158.3 401.6 160.5 386.6 160.5ZM386.6 130.9C381.4 130.9 374.6 131.9 370.5 133.2C368.8 133.7 367.9 135 367.9 136.9C367.9 138.7 368.8 139.9 370.5 140.6L370.5 140.6C374.7 142 381.4 142.9 386.6 142.9C391.8 142.9 398.6 141.9 402.7 140.6L402.7 140.6C404.4 139.9 405.3 138.7 405.3 136.9C405.3 135 404.4 133.7 402.7 133.2C398.6 131.8 391.8 130.9 386.6 130.9Z M447.5 58.4L500.5 58.4C500.5 80 497.5 97 487.5 112L470.5 103C477.5 93 480.5 86 481 76.5L447.5 76.5Z M518.5 110.9L518.5 56.4L539.5 56.4L539.5 110.9ZM504.5 64L518.5 64L518.5 80L504.5 80ZM504.5 88L518.5 88L518.5 104L504.5 104Z M493.1 160.5C478.1 160.5 466.9 158.4 459.9 154.1C453.6 150.3 450.5 144.9 450.5 137.6C450.5 122.1 464.4 114.6 493.1 114.6C521.8 114.6 535.7 122.1 535.7 137.6C535.7 144.9 532.6 150.3 526.3 154.1C519.3 158.3 508.1 160.5 493.1 160.5ZM493.1 130.9C487.9 130.9 481.1 131.9 477 133.2C475.3 133.7 474.4 135 474.4 136.9C474.4 138.7 475.3 139.9 477 140.6L477 140.6C481.2 142 487.9 142.9 493.1 142.9C498.3 142.9 505.1 141.9 509.2 140.6L509.2 140.6C510.9 139.9 511.8 138.7 511.8 136.9C511.8 135 510.9 133.7 509.2 133.2C505.1 131.8 498.3 130.9 493.1 130.9Z"/><g transform="rotate(-8 558.50 53.00)"><rect x="544.12" y="34.02" width="28.75" height="37.95" rx="2.07" fill="url(#djhs)"/><rect x="542.28" y="33.34" width="32.43" height="5.06" rx="1.61" fill="url(#djhs)"/><rect x="542.28" y="67.38" width="32.43" height="5.06" rx="1.61" fill="url(#djhs)"/><rect x="549.30" y="43.45" width="18.40" height="3.22" rx="1.61" fill="#fff"/><rect x="549.30" y="51.05" width="18.40" height="3.22" rx="1.61" fill="#fff"/><rect x="549.30" y="58.63" width="11.04" height="3.22" rx="1.61" fill="#fff"/></g></svg></a>
-    <nav aria-label="주 메뉴"><a href="#special">대통령 특별전시</a><a href="#theatre">공동발의자 무대</a><a href="#records">발언 기록</a></nav>
+    <nav aria-label="주 메뉴"><a href="#special">대통령 특별전시</a><a href="#theatre">탄핵의 주역들</a><a href="#records">발언 기록</a></nav>
   </div>
 </header>
 
@@ -1968,39 +1985,43 @@ html.sx .scr .r3 {
     <p class="desc">‘고유 권한’을 둘러싼 공인의 발언을 원문 그대로, 날짜순으로 새겨 <span class="nw">보관합니다.</span></p>
     <p class="rg"><span class="nw">공개 발언 기록 전시 ·</span> <span class="nw" data-range>2022.12 ~ 2026.12</span></p>
     <p class="dj-disc"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
-    <nav class="tally" aria-label="수록 현황"><span class="tt">수록 현황</span><a href="#special">대통령 특별전시 <b data-pcount>10</b>장</a><a href="#theatre">공동발의자 <b data-mtotal>180</b>명</a><a href="#records">발언 기록 <b data-records-count></b>건</a></nav>
+    <nav class="tally" aria-label="수록 현황"><span class="tt">수록 현황</span><a href="#special">대통령 특별전시 <b data-pcount>10</b>장</a><a href="#theatre">탄핵의 주역들 <b data-mtotal>180</b>명</a><a href="#records">발언 기록 <b data-records-count></b>건</a></nav>
   </div></section>
 
   <section class="special" id="special" aria-labelledby="special-h">
-    <div class="sx-track" data-sx><div class="sx-stage" data-sxs><div class="wrap">
+    <div class="wrap">
       <div class="scr" data-scr>
         <i class="rod" aria-hidden="true"></i>
         <div class="pp"><span class="pb" aria-hidden="true"></span><div class="mk"><div class="pc2">
-          <p class="label r1">특별전시</p>
-          <h2 class="h2 r2" id="special-h">대통령 특별전시</h2>
-          <nav class="jump r3" data-jump aria-label="전시 바로 가기"></nav>
+          <p class="label">특별전시</p>
+          <h2 class="h2" id="special-h">대통령 특별전시</h2>
+          <nav class="jump" data-jump aria-label="전시 바로 가기"></nav>
         </div></div></div>
         <i class="rod lo" aria-hidden="true"></i>
       </div>
-    </div></div></div>
-    <div class="hg sx-after"><div class="hg-track" data-hg><div class="hg-stage" data-hgs><div class="boards" data-boards tabindex="0" role="region" aria-label="대통령 특별전시 판"></div></div></div></div>
+    </div>
+    <div class="hg" data-hg>
+      <button type="button" class="arw l" data-gprev aria-label="이전 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="boards" data-boards tabindex="0" role="region" aria-label="대통령 특별전시 판 · 옆으로 밀거나 왼쪽·오른쪽 화살표 키로 넘김"></div>
+      <button type="button" class="arw r" data-gnext aria-label="다음 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </section>
   <p class="prog" data-prog aria-hidden="true"></p>
 
   <section class="theatre" id="theatre" aria-labelledby="theatre-h">
     <div class="wrap">
-      <div class="t-head"><div><p class="label">공동발의자 무대</p><h2 class="h2" id="theatre-h">막을 이룬 공동발의자</h2></div>
+      <div class="t-head"><div><p class="label">탄핵의 주역들 무대</p><h2 class="h2" id="theatre-h"><span class="nw">대법원장</span> <span class="nw">탄핵의 주역들</span></h2></div>
         <p class="n"><span class="nw"><span data-mtotal>180</span><small>명</small></span></p></div>
-      <div class="find"><input class="dj-search" data-find type="search" placeholder="이름·지역구로 찾기" aria-label="공동발의자 이름·지역구로 찾기"><output data-found aria-live="polite"></output></div>
+      <div class="find"><input class="dj-search" data-find type="search" placeholder="이름·지역구로 찾기" aria-label="대법원장 탄핵의 주역들 이름·지역구로 찾기"><output data-found aria-live="polite"></output></div>
     </div>
     <div class="stagegrid" id="theatre-grid">
-      <div class="curtain L" data-curtain="L" role="group" aria-label="왼쪽 막 · 공동발의자"></div>
+      <div class="curtain L" data-curtain="L" role="group" aria-label="왼쪽 막 · 대법원장 탄핵의 주역들"></div>
       <div class="stage" data-stage>
         <div class="valance" aria-hidden="true"></div>
         <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
         <div class="stage-scroll" data-stage-scroll><div class="stage-in" data-stage-in tabindex="-1"></div></div>
       </div>
-      <div class="curtain R" data-curtain="R" role="group" aria-label="오른쪽 막 · 공동발의자"></div>
+      <div class="curtain R" data-curtain="R" role="group" aria-label="오른쪽 막 · 대법원장 탄핵의 주역들"></div>
     </div>
     <div class="rest-toggle"><button type="button" data-rest-toggle aria-expanded="false" aria-controls="theatre-grid">명단 전체보기</button></div>
     <p class="vh" data-stage-live aria-live="polite"></p>
@@ -2015,6 +2036,7 @@ html.sx .scr .r3 {
   </div></section>
 </main>
 <footer class="ft" id="about"><div class="wrap">
+  <section class="tip" data-tip aria-labelledby="tip-h" hidden><strong id="tip-h">제보</strong><p><a data-tip-a></a></p></section>
   <p class="dj-credit"><span class="nw">신전대협 제작 비공식 전시 ·</span> <span class="nw">더불어민주당 및 모든 정당과 무관</span></p>
 </div></footer>
 
@@ -2080,7 +2102,8 @@ function theatre(data) {
   all.forEach((c) => dup[c.plain] = (dup[c.plain] || 0) + 1);
   const sub = (c) => dup[c.plain] < 2 ? "" : c.district;
   const ko = (a, b) => a.plain.localeCompare(b.plain, "ko") || a.id.localeCompare(b.id);
-  const featured = all.filter((c) => ownN(c) === 2).sort(ko), rest = all.filter((c) => ownN(c) < 2).sort(ko);
+  const lead = (R6.lead || []).map((o) => all.find((c) => c.r && String(parseInt(c.id.slice(1), 10)) === o)).filter(Boolean);
+  const featured = lead, rest = all.filter((c) => !lead.includes(c)).sort(ko);
   const half = Math.ceil(rest.length / 2);
   const sides = { L: { feat: featured.filter((_, i) => i % 2 === 0), rest: rest.slice(0, half) }, R: { feat: featured.filter((_, i) => i % 2 === 1), rest: rest.slice(half) } };
   const label = (c) => ownN(c) ? `기록 ${ownN(c)}건` : relN(c) ? `관련 ${relN(c)}건` : "";
@@ -2090,17 +2113,17 @@ function theatre(data) {
   const span = (a) => a.length ? a[0].plain.charAt(0) + " – " + a[a.length - 1].plain.charAt(0) : "";
   ["L", "R"].forEach((k) => {
     const c = sides[k];
-    document.querySelector(`[data-curtain="${k}"]`).innerHTML = (c.feat.length ? `<p class="ctl">앞줄 · 그때·지금 본인 발언</p><div class="faces feat">${c.feat.map((m) => faceHTML(m, true)).join("")}</div>` : "") + `<p class="ctl">${esc(span(c.rest))} · 가나다순</p><div class="faces rest">${c.rest.map((m) => faceHTML(m, false)).join("")}</div>`;
+    document.querySelector(`[data-curtain="${k}"]`).innerHTML = (c.feat.length ? `<p class="ctl">앞줄</p><div class="faces feat">${c.feat.map((m) => faceHTML(m, true)).join("")}</div>` : "") + `<p class="ctl">${esc(span(c.rest))} · 가나다순</p><div class="faces rest">${c.rest.map((m) => faceHTML(m, false)).join("")}</div>`;
   });
   document.querySelectorAll("[data-mtotal]").forEach((el) => el.textContent = all.length);
   const withOwn = all.filter((c) => ownN(c) > 0).length;
   const stage = $("[data-stage]"), inn = $("[data-stage-in]"), scr = $("[data-stage-scroll]");
-  inn.innerHTML = `<div class="intro"><p class="label">공동발의자 무대</p><h3>대법원장 탄핵소추안 <span class="nw">공동발의자</span></h3>
+  inn.innerHTML = `<div class="intro"><p class="label">탄핵의 주역들 무대</p><h3><span class="nw">대법원장</span> <span class="nw">탄핵의 주역들</span></h3>
     <div class="k"><span><b>${all.length}</b>전체</span><span><b>${withOwn}</b>본인 발언</span><span><b>${all.length - withOwn}</b>본인 발언 없음</span></div></div>`;
   const memberStage = (c) => {
     const r = c.r || { s: [] }, rs = rel[c.id] || [];
     return `<header class="sm-head"><div class="smph">${photoSlot(c.id, `${c.name} 의원 사진`)}</div>
-      <div><p class="pt">${esc(c.party)} · 공동발의자</p><h3>${esc(c.name)}</h3>${c.district ? `<p class="ds">${esc(c.district)}</p>` : ""}</div></header>
+      <div><p class="pt">${esc(c.party)} · 탄핵의 주역</p><h3>${esc(c.name)}</h3>${c.district ? `<p class="ds">${esc(c.district)}</p>` : ""}</div></header>
       <div class="pair">${PAIR.map((l, k) => side(r.s[k], l)).join("")}</div>
       ${rs.length ? `<h4 class="sm-sub">관련 기록</h4><div class="dj-records">${rs.map((s) => DJ.recordHTML(s)).join("")}</div>` : ""}
       <button type="button" class="sm-back" data-back="${esc(c.id)}">막으로 돌아가기</button>`;
@@ -2216,7 +2239,7 @@ function theatre(data) {
   find.addEventListener("input", () => {
     const h = hits(), ids = new Set(h.map((c) => c.id));
     document.querySelectorAll(".face").forEach((f) => f.classList.toggle("hit", ids.has(f.dataset.id)));
-    found.textContent = find.value.trim() ? h.length ? h.length + "명" : "찾는 공동발의자가 없습니다" : "";
+    found.textContent = find.value.trim() ? h.length ? h.length + "명" : "찾는 탄핵의 주역이 없습니다" : "";
   });
   find.addEventListener("keydown", (e) => {
     if (e.key !== "Enter") return;
@@ -2230,7 +2253,6 @@ function theatre(data) {
     f.focus({ preventScroll: true });
   });
 }
-const THEME = "보복·재판";
 function board(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
   const badge = s.k === "primary" ? `<span class="dj-badge ok">1차 출처 확인</span><span class="src">${esc(s.src)}</span>${link(s.u, "원문 보기 ↗")}` : s.k === "press" ? `<span class="dj-badge press">기사 확인</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}` + (s.x && s.x.length ? `<span class="xc">교차 확인: ${s.x.map((o) => link(o.u, `${esc(o.o)} ↗`)).join(" · ")}</span>` : "") : s.k === "mismatch" ? `<span class="dj-badge diff">기사 인용 · 언론사별 문구 차이</span><span class="src">${esc(s.outlet || "")} · ${when}</span>${link(s.u, "기사 원문 ↗")}<span class="xc">문구는 위 기사에 실린 그대로입니다. 다른 언론 보도와 표현이 <span class="nw">다를 수 있습니다.</span></span>` : `<span class="src">${esc(s.src)}</span>`;
@@ -2245,10 +2267,10 @@ function boards() {
   const S = R6.president.slice(), N = S.length;
   const ym = (s) => s.d.slice(0, 7).replace("-", "."), span = N ? ym(S[0]) === ym(S[N - 1]) ? ym(S[0]) : `${ym(S[0])} ~ ${ym(S[N - 1])}` : "";
   const sub = `<small>${esc(span)}<span class="dj-sep"> · </span>${N}장</small>`;
-  box.innerHTML = `<h3 class="div" id="b-all">${esc(THEME)} ${sub}</h3>` + S.map((s, i) => board(s, i, N)).join("");
+  box.innerHTML = `<h3 class="div" id="b-all">${sub}</h3>` + S.map((s, i) => board(s, i, N)).join("");
   document.querySelectorAll("[data-pcount]").forEach((el) => el.textContent = N);
   const jump = document.querySelector("[data-jump]");
-  jump.innerHTML = `<a href="#b-all" data-b="all">${esc(THEME)}${sub}</a>`;
+  jump.innerHTML = `<a href="#b-all" data-b="all">${sub}</a>`;
   const seen = {};
   S.forEach((s) => {
     const p = photoOf(s.id);
@@ -2262,70 +2284,49 @@ function boards() {
     };
     im.complete ? fit2() : im.addEventListener("load", fit2, { once: true });
   });
-  const els = [...box.querySelectorAll(".board")];
-  const sec = document.getElementById("special");
-  const H = document.documentElement, track = document.querySelector("[data-sx]"), stage = document.querySelector("[data-sxs]"), scr = document.querySelector("[data-scr]");
-  const hg = document.querySelector("[data-hg]"), slides = [...box.children];
-  const fitSx = () => {
-    H.classList.remove("sx");
-    if (RM.matches) return;
-    const ph = scr.querySelector(".pp").offsetHeight;
-    if (scr.offsetHeight > innerHeight - 24) return;
-    stage.style.setProperty("--ph", ph + "px");
-    sec.style.setProperty("--gap", Math.max(0, Math.round((innerHeight - scr.offsetHeight) / 2 - 48)) + "px");
+  const els = [...box.querySelectorAll(".board")], H = document.documentElement, scr = document.querySelector("[data-scr]");
+  const UNROLL = 420;
+  const r0 = scr.getBoundingClientRect();
+  if (!RM.matches && "IntersectionObserver" in window && !location.hash && r0.top > 0) {
+    const setPh = () => scr.style.setProperty("--ph", scr.querySelector(".pp").offsetHeight + "px");
+    const done = () => {
+      io.disconnect();
+      removeEventListener("resize", setPh);
+      H.classList.remove("sx");
+      scr.style.removeProperty("--u");
+    };
+    setPh();
+    scr.style.setProperty("--u", "0");
     H.classList.add("sx");
-  };
+    addEventListener("resize", setPh);
+    const io = new IntersectionObserver((es) => {
+      const e = es[es.length - 1];
+      if (!e.isIntersecting) {
+        if (e.boundingClientRect.bottom < 0) done();
+        return;
+      }
+      io.disconnect();
+      const t0 = performance.now();
+      const f = (now) => {
+        const k = Math.min(1, (now - t0) / UNROLL);
+        scr.style.setProperty("--u", (1 - Math.pow(1 - k, 3)).toFixed(4));
+        k < 1 ? requestAnimationFrame(f) : done();
+      };
+      requestAnimationFrame(f);
+    }, { threshold: 0.2 });
+    io.observe(scr);
+  }
   let ctr = [], maxL = 0;
-  const fitHx = () => {
-    H.classList.remove("hx");
+  const fit = () => {
     maxL = Math.max(0, box.scrollWidth - box.clientWidth);
     ctr = els.map((el) => el.offsetLeft + el.offsetWidth / 2 - box.clientWidth / 2);
     const d0 = box.firstElementChild;
     if (d0 && d0.classList.contains("div") && ctr.length) ctr[0] = Math.max(0, Math.min(ctr[0], d0.offsetLeft - (parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0)));
-    if (RM.matches) return;
-    if (Math.max(...els.map((el) => el.offsetHeight)) > innerHeight - 40) return;
-    hg.style.setProperty("--hd", Math.round(N * 0.75 * innerHeight) + "px");
-    H.classList.add("hx");
-  };
-  const fit = () => {
-    fitSx();
-    fitHx();
   };
   fit();
-  const prog = document.querySelector("[data-prog]");
-  const HOLD = 0.2, cl = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lOf = (p) => {
-    const s = cl(p, 0, 1) * (N - 1), k = Math.min(N - 2, Math.floor(s)), f = cl((s - k - HOLD) / (1 - 2 * HOLD), 0, 1);
-    return cl(ctr[k] + (ctr[k + 1] - ctr[k]) * f, 0, maxL);
-  };
-  const pOf = (L) => {
-    let k = 0;
-    while (k < N - 2 && L >= ctr[k + 1]) k++;
-    const f = cl((L - ctr[k]) / Math.max(1, ctr[k + 1] - ctr[k]), 0, 1);
-    return cl((k + HOLD + f * (1 - 2 * HOLD)) / (N - 1), 0, 1);
-  };
-  const yFor = (L) => {
-    const r = hg.getBoundingClientRect();
-    return scrollY + r.top + pOf(L) * (r.height - innerHeight);
-  };
-  let raf = 0, last = "", ours = -9, userT = 0;
-  const tick = () => {
-    raf = 0;
-    const vh = innerHeight, mid = vh / 2;
-    const sx = H.classList.contains("sx"), hx = H.classList.contains("hx"), tr = track.getBoundingClientRect(), hr = hg.getBoundingClientRect();
-    if (sx) {
-      const p = Math.min(1, Math.max(0, (vh * 0.5 - tr.top) / Math.max(1, tr.height - vh * 0.5)));
-      stage.style.setProperty("--u", Math.min(1, p / 0.7).toFixed(4));
-    }
-    let L = box.scrollLeft;
-    if (hx && performance.now() - userT > 180) {
-      const want = lOf(-hr.top / Math.max(1, hr.height - vh));
-      if (Math.abs(want - L) > 1) {
-        ours = want;
-        box.scrollLeft = want;
-        L = want;
-      }
-    }
+  const prog = document.querySelector("[data-prog]"), prevB = document.querySelector("[data-gprev]"), nextB = document.querySelector("[data-gnext]");
+  const near = () => {
+    const L = box.scrollLeft;
     let i = 0, best = 1e9;
     ctr.forEach((c, k) => {
       const d = Math.abs(c - L);
@@ -2334,16 +2335,15 @@ function boards() {
         i = k;
       }
     });
-    if (hx) els.forEach((el, k) => {
-      const d = Math.min(1, Math.abs(ctr[k] - L) / Math.max(1, box.clientWidth));
-      el.style.opacity = Math.max(0.55, 1 - d * 0.5).toFixed(3);
-      el.style.transform = "";
-    });
-    else if (els[0] && els[0].style.opacity) els.forEach((el) => {
-      el.style.opacity = "";
-    });
-    else if (els[0].style.opacity) els.forEach((el) => el.style.opacity = el.style.transform = "");
-    const br = box.getBoundingClientRect(), a = br.top < mid && br.bottom > mid;
+    return i;
+  };
+  let raf = 0, last = "";
+  const tick = () => {
+    raf = 0;
+    const i = near(), L = box.scrollLeft;
+    prevB.disabled = i === 0 || L <= 2;
+    nextB.disabled = i === N - 1 || L >= maxL - 2;
+    const br = box.getBoundingClientRect(), mid = innerHeight / 2, a = br.top < mid && br.bottom > mid;
     prog.classList.toggle("on", a);
     const key = a ? i : -1;
     if (key === last) return;
@@ -2354,53 +2354,11 @@ function boards() {
   const req = () => {
     if (!raf) raf = requestAnimationFrame(tick);
   };
-  let inT = -1e9, landK = -1, landEnd = 0;
-  const mark = () => {
-    inT = performance.now();
-    landEnd = 0;
-  };
-  const holdLand = () => {
-    if (landK < 0 || performance.now() > landEnd || !H.classList.contains("hx")) return false;
-    const L = Math.min(maxL, Math.max(0, ctr[landK])), y = yFor(L);
-    if (Math.abs(y - scrollY) > 2) scrollTo({ top: y, behavior: "instant" });
-    if (Math.abs(box.scrollLeft - L) > 1) {
-      ours = L;
-      box.scrollLeft = L;
-    }
-    return true;
-  };
-  ["wheel", "touchstart", "touchmove", "pointerdown", "keydown"].forEach((t) => box.addEventListener(t, mark, { passive: true }));
-  box.addEventListener("scroll", () => {
-    if (Math.abs(box.scrollLeft - ours) <= 1.5) {
-      req();
-      return;
-    }
-    ours = -9;
-    if (holdLand()) {
-      req();
-      return;
-    }
-    const hr = hg.getBoundingClientRect();
-    if (performance.now() - inT > 1500 || hr.bottom < 0 || hr.top > innerHeight) {
-      req();
-      return;
-    }
-    userT = performance.now();
-    inT = Math.max(inT, userT);
-    if (H.classList.contains("hx")) {
-      const y = yFor(box.scrollLeft);
-      if (Math.abs(y - scrollY) > 1) scrollTo({ top: y, behavior: "instant" });
-    }
-    req();
-  }, { passive: true });
-  const goTo = (k, smooth) => {
-    const L = Math.min(maxL, Math.max(0, ctr[k]));
-    if (H.classList.contains("hx")) scrollTo({ top: yFor(L), behavior: smooth && !RM.matches ? "smooth" : "instant" });
-    else {
-      box.scrollTo({ left: L, behavior: smooth && !RM.matches ? "smooth" : "instant" });
-      box.scrollIntoView({ block: "center", behavior: smooth && !RM.matches ? "smooth" : "instant" });
-    }
-  };
+  const goTo = (k, smooth) => box.scrollTo({ left: Math.min(maxL, Math.max(0, ctr[k])), behavior: smooth && !RM.matches ? "smooth" : "instant" });
+  prevB.addEventListener("click", () => goTo(Math.max(0, near() - 1), true));
+  nextB.addEventListener("click", () => goTo(Math.min(N - 1, near() + 1), true));
+  const hdh = () => (document.querySelector("[data-hd]") || { offsetHeight: 0 }).offsetHeight;
+  const toBox = (smooth) => scrollTo({ top: scrollY + box.getBoundingClientRect().top - (getComputedStyle(document.querySelector("[data-hd]")).position === "sticky" ? hdh() : 0) - 8, behavior: smooth && !RM.matches ? "smooth" : "instant" });
   const firstOf = (id) => {
     const h = document.getElementById(id);
     if (!h || !h.classList.contains("div")) return -1;
@@ -2414,33 +2372,23 @@ function boards() {
     e.preventDefault();
     e.stopPropagation();
     goTo(k, true);
+    toBox(true);
     history.replaceState(null, "", "#b-" + a.dataset.b);
   });
-  addEventListener("scroll", () => {
-    holdLand();
-    req();
-  }, { passive: true });
-  window.ResizeObserver && new ResizeObserver(() => {
-    holdLand();
-    req();
-  }).observe(document.body);
-  ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, () => {
-    landEnd = 0;
-  }, { passive: true }));
+  box.addEventListener("scroll", req, { passive: true });
+  addEventListener("scroll", req, { passive: true });
   let rw = innerWidth;
   addEventListener("resize", () => {
     if (innerWidth !== rw) {
+      const k = near();
       rw = innerWidth;
       fit();
+      goTo(k, false);
     }
     req();
   });
-  RM.addEventListener && RM.addEventListener("change", () => {
-    fit();
-    tick();
-  });
   box.querySelectorAll(".ph img").forEach((im) => im.complete || im.addEventListener("load", () => {
-    fitHx();
+    fit();
     req();
   }, { once: true }));
   document.fonts && document.fonts.ready.then(() => {
@@ -2450,36 +2398,25 @@ function boards() {
   tick();
   if (location.hash) {
     const id = location.hash.slice(1), k = firstOf(id), t = document.getElementById(id);
-    if (k >= 0) {
-      landK = k;
-      landEnd = performance.now() + 4e3;
-      goTo(k, false);
-      const iv = setInterval(() => {
-        if (!holdLand()) clearInterval(iv);
-        req();
-      }, 150);
-      const again = () => {
+    if (!t || /reload|back_forward/.test((performance.getEntriesByType("navigation")[0] || {}).type || "")) return;
+    let moved = false;
+    const stop = () => {
+      moved = true;
+    };
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
+    const fixT = () => {
+      if (moved) return;
+      if (k >= 0) {
         fit();
         goTo(k, false);
-      };
-      document.fonts && document.fonts.ready.then(again);
-      addEventListener("load", again, { once: true });
-      setTimeout(again, 400);
-    } else if (t && !/reload|back_forward/.test((performance.getEntriesByType("navigation")[0] || {}).type || "")) {
-      let moved = false;
-      const stop = () => {
-        moved = true;
-      };
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
-      const fixT = () => {
-        if (!moved && Math.abs(t.getBoundingClientRect().top) > 2) t.scrollIntoView({ behavior: "instant", block: "start" });
-      };
-      fixT();
-      document.fonts && document.fonts.ready.then(fixT);
-      addEventListener("load", fixT, { once: true });
-      setTimeout(fixT, 400);
-      setTimeout(fixT, 1200);
-    }
+        toBox(false);
+      } else if (Math.abs(t.getBoundingClientRect().top) > 2) t.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    fixT();
+    document.fonts && document.fonts.ready.then(fixT);
+    addEventListener("load", fixT, { once: true });
+    setTimeout(fixT, 400);
+    setTimeout(fixT, 1200);
   }
 }
 document.addEventListener("click", (e) => {
@@ -2496,6 +2433,18 @@ document.addEventListener("click", (e) => {
   addEventListener("scrollend", fix, { once: true });
   setTimeout(fix, 2500);
 });
+((window.DJ_VERIFIED || {}).statements || {}).statements && DJ_VERIFIED.statements.statements.forEach((x) => ["speaker", "party_at_time"].forEach((k) => {
+  if (x[k]) x[k] = x[k].replace("공동발의 의원", "대법원장 탄핵의 주역들").replace("공동발의자 소속", "탄핵의 주역들 소속");
+}));
+const TIP_MAIL = "nscr@jdhp.kr";
+{
+  const s = document.querySelector("[data-tip]"), a = s && s.querySelector("[data-tip-a]");
+  if (s && TIP_MAIL) {
+    a.href = "mailto:" + TIP_MAIL + "?subject=" + encodeURIComponent("민주대장경 제보");
+    a.textContent = TIP_MAIL;
+    s.hidden = false;
+  }
+}
 DJ.init({ modalClass: "v4", grid: document.createElement("div"), card: () => "" }).then((data) => {
   {
     const ym = (d) => d.slice(0, 7).replace("-", "."), ends = (data.range ? data.range.split(" ~ ") : []).concat(R6.president.map((s) => ym(s.d))).sort();

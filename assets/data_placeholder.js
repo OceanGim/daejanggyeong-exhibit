@@ -4,7 +4,7 @@ window.DJ_PLACEHOLDER = (function() {
   parties.forEach(([p, c]) => {
     for (let i = 0; i < c; i++) {
       const n = cosponsors.length + 1;
-      cosponsors.push({ id: "M" + String(n).padStart(3, "0"), name: "의원 " + String(n).padStart(3, "0"), party: p, district: "지역구 자리", photo: null, role: "공동발의자", sample: true });
+      cosponsors.push({ id: "M" + String(n).padStart(3, "0"), name: "의원 " + String(n).padStart(3, "0"), party: p, district: "지역구 자리", photo: null, role: "탄핵의 주역", sample: true });
     }
   });
   const statements = [];

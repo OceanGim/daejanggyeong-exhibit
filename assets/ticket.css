@@ -62,6 +62,9 @@
   aspect-ratio: 1080/1350;
   background: #F2F8FF;
 }
+#ticket .pv img:not([src]) {
+  visibility: hidden;
+}
 #ticket .ct {
   display: flex;
   flex-direction: column;

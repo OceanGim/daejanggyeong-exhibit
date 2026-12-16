@@ -2008,6 +2008,27 @@ html.sx .scr .rod.lo {
 .dj-recsec .cnt{margin-left:8px;font-size:.55em;font-weight:500;color:var(--sub);white-space:nowrap}
 .dj-recsec .cnt b{font-weight:700;color:var(--ink)}
 @media (max-width:700px){.special .xq{margin:28px auto 32px}.xq .mh{padding-bottom:12px}.xq .mh .mj{font-size:26px}.xq .mh .mn{font-size:14px}}
+.fin{position:relative;display:inline-flex;max-width:100%}
+.fin .dj-search{padding-right:50px}
+.fin .dj-search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.fx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;padding:0;border:0;border-radius:50%;background:transparent;color:#000;font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.fx:hover{background:var(--s2)}
+.fx[hidden],.fchips[hidden],.theatre .rest-toggle[hidden]{display:none}
+.fchips{display:flex;gap:8px;overflow-x:auto;margin:-12px 0 26px;padding:2px 2px 8px;scrollbar-width:thin}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 6px;border:1px solid var(--line);border-radius:var(--pill);background:#fff;color:#000;font:inherit;text-align:left;cursor:pointer}
+.chip:hover{border-color:#000}
+.chip.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.chip .ph{flex:0 0 auto;width:36px;height:36px;border-radius:50%}
+.chip .ph svg{width:62%}
+.chip .ph img{object-fit:cover;object-position:50% 18%}
+.chip .cn{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap}
+.chip .cn b{font-size:15px;font-weight:700}
+.chip .cn small{font-size:12.5px;color:var(--muted)}
+.stagegrid.fnd .face:not(.hit),.stagegrid.fnd .ctl{display:none}
+.stagegrid.fnd:not(.all) .faces.rest{display:grid}
+@media (max-width:767px){.fin{width:100%}.fchips{margin:-6px 0 18px}.chip{min-height:44px}.chip .cn b{font-size:14px}.chip .cn small{font-size:12px}}
+.xq .mh+.q{margin-top:22px}
+@media (max-width:700px){.xq .mh+.q{margin-top:16px}}
 </style>
 </head>
 <body>
@@ -2060,7 +2081,7 @@ html.sx .scr .rod.lo {
         <i class="rod lo" aria-hidden="true"></i>
       </div>
     </div>
-    <div class="wrap"><figure class="xq qa" data-xq aria-label="요미우리신문 기자 질의 · 보도: 한국경제"><p class="mh" aria-hidden="true"><span class="mj" lang="ja">読売新聞</span><span class="mn">요미우리신문</span></p><p class="who"><b>요미우리신문 기자</b> <span class="nw">(보도: 한국경제)</span></p><blockquote class="q">일본 요미우리신문 기자는 설명을 <span class="nw">“들을수록</span> 국민의힘 등에 대한 정치적 보복을 정당화하려는 의도로 <span class="nw">느껴진다”고 말했다</span></blockquote><figcaption class="meta"><span class="dj-badge press">기사 확인</span><span class="src">2026-12-15 민주당 외신 설명회 질의 중</span><span class="src">출처: <span class="nw">한국경제(한경닷컴)</span> <span class="nw">이정우 기자</span> · <span class="nw">2026.12.15</span></span><a data-xq-a>기사 원문 ↗</a></figcaption></figure></div>
+    <div class="wrap"><figure class="xq qa" data-xq aria-label="요미우리신문 기자 질의 · 보도: 한국경제"><p class="mh" aria-hidden="true"><span class="mj" lang="ja">読売新聞</span><span class="mn">요미우리신문</span></p><blockquote class="q"><span class="nw">“들을수록</span> 국민의힘 등에 대한 정치적 보복을 정당화하려는 의도로 <span class="nw">느껴진다”</span></blockquote><figcaption class="meta"><span class="dj-badge press">기사 확인</span><span class="src">2026-12-15 민주당 외신 설명회 질의 중</span><span class="src">출처: <span class="nw">한국경제(한경닷컴)</span> <span class="nw">이정우 기자</span> · <span class="nw">2026.12.15</span></span><a data-xq-a>기사 원문 ↗</a></figcaption></figure></div>
     <div class="hg" data-hg>
       <button type="button" class="arw l" data-gprev aria-label="이전 경판"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="boards" data-boards tabindex="0" role="region" aria-label="대통령 특별전시 판 · 옆으로 밀거나 왼쪽·오른쪽 화살표 키로 넘김"></div>
@@ -2073,7 +2094,7 @@ html.sx .scr .rod.lo {
     <div class="wrap">
       <div class="t-head"><div><p class="label">탄핵의 주역들 무대</p><h2 class="h2" id="theatre-h"><span class="nw">대법원장</span> <span class="nw">탄핵의 주역들</span></h2></div>
         <p class="n"><span class="nw"><span data-mtotal>180</span><small>명</small></span></p></div>
-      <div class="find"><input class="dj-search" data-find type="search" placeholder="이름·지역구로 찾기" aria-label="대법원장 탄핵의 주역들 이름·지역구로 찾기"><output data-found aria-live="polite"></output></div>
+      <div class="find"><span class="fin"><input class="dj-search" data-find type="search" placeholder="이름·지역구로 찾기" aria-label="대법원장 탄핵의 주역들 이름·지역구로 찾기" autocomplete="off"><button type="button" class="fx" data-find-x aria-label="검색어 지우기" hidden>×</button></span><output data-found aria-live="polite"></output></div><div class="fchips" data-chips role="group" aria-label="찾은 탄핵의 주역들" hidden></div>
     </div>
     <div class="stagegrid" id="theatre-grid">
       <div class="curtain L" data-curtain="L" role="group" aria-label="왼쪽 막 · 대법원장 탄핵의 주역들"></div>
@@ -2319,27 +2340,33 @@ function theatre(data) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && pinned && !modalAtEsc) unpin();
   });
-  const find = $("[data-find]"), found = $("[data-found]");
-  const hits = () => {
-    const t = find.value.trim();
-    return t ? all.filter((c) => c.name.includes(t) || c.district.includes(t)) : [];
+  const find = $("[data-find]"), found = $("[data-found]"), fx = $("[data-find-x]"), chips = $("[data-chips]"), tgw = tg.closest(".rest-toggle");
+  const nz = t => (t || "").replace(/\s+/g, "");
+  let fq = null, ftimer = 0, auto = "";
+  const hits = () => { const t = nz(find.value); return t ? all.filter(c => nz(c.name).includes(t) || nz(c.plain).includes(t) || nz(c.district).includes(t)) : []; };
+  const toStage = () => { const r = stage.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hdh")) || 0; if (r.top > innerHeight * .6 || r.bottom < top + 40) stage.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" }); };
+  const mark = id => chips.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b.dataset.chip === id));
+  const run = () => {
+    clearTimeout(ftimer);
+    const t = nz(find.value), h = hits(), ids = new Set(h.map(c => c.id)), key = h.map(c => c.id).join(",");
+    fx.hidden = !find.value; grid.classList.toggle("fnd", !!t); if (tgw) tgw.hidden = !!t;
+    document.querySelectorAll(".face").forEach(f => f.classList.toggle("hit", ids.has(f.dataset.id)));
+    found.textContent = t ? (h.length ? h.length + "명" : "일치하는 인물이 없습니다") : "";
+    if (key !== fq) { fq = key; chips.innerHTML = h.map(c => `<button type="button" class="chip" data-chip="${esc(c.id)}" aria-label="${esc(c.name)} · ${esc(c.party)}${c.district ? " · " + esc(c.district) : ""}">${photoSlot(c.id, "")}<span class="cn"><b>${esc(c.plain)}</b><small>${esc(c.party)}${c.district ? " · " + esc(c.district) : ""}</small></span></button>`).join(""); chips.scrollLeft = 0; }
+    chips.hidden = !h.length; mark(pinned);
+    if (h.length !== 1) auto = "";
+    else if (auto !== h[0].id) { const id = h[0].id; ftimer = setTimeout(() => { auto = id; pin(id); mark(id); }, 250); }
   };
-  find.addEventListener("input", () => {
-    const h = hits(), ids = new Set(h.map((c) => c.id));
-    document.querySelectorAll(".face").forEach((f) => f.classList.toggle("hit", ids.has(f.dataset.id)));
-    found.textContent = find.value.trim() ? h.length ? h.length + "명" : "찾는 탄핵의 주역이 없습니다" : "";
+  find.addEventListener("input", run);
+  find.addEventListener("compositionend", run);
+  find.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return; e.preventDefault(); clearTimeout(ftimer);
+    const h = hits(); if (!h.length) return;
+    if (h.length === 1) auto = h[0].id;
+    pin(h[0].id); mark(h[0].id); toStage();
   });
-  find.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter") return;
-    e.preventDefault();
-    const h = hits();
-    if (!h.length) return;
-    const f = document.querySelector(`.face[data-id="${h[0].id}"]`);
-    if (!f.offsetParent) setAll(true);
-    f.scrollIntoView({ block: "center", behavior: RM.matches ? "auto" : "smooth" });
-    pin(h[0].id);
-    f.focus({ preventScroll: true });
-  });
+  chips.addEventListener("click", e => { const b = e.target.closest("[data-chip]"); if (!b) return; clearTimeout(ftimer); pin(b.dataset.chip, e.detail === 0); mark(b.dataset.chip); toStage(); });
+  fx.addEventListener("click", () => { find.value = ""; auto = ""; run(); find.focus(); });
 }
 function board(s, i, N) {
   const when = `<span class="nw">${esc(ymd(s.d))}</span>`;
